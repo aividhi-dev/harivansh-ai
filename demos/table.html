@@ -1,0 +1,69 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 4 · टेबल बुकिंग बॉट</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:600px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}.m{max-width:86%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}.qr button.dim{color:#999;border-color:#bbb}
+.inp{display:flex;gap:8px;padding:8px;background:#f0f0f0}.inp input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:15px}.inp button{border:0;background:#128c7e;color:#fff;border-radius:50%;width:42px;font-size:18px;cursor:pointer}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;align-self:start}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 12px;color:#6b6358;font-size:13px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#6b6358}.stats b{display:block;font-size:20px;color:#1c1c1c}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top}th{color:#6b6358;font-weight:500;font-size:12px}
+.tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;color:#fff;background:#2e8b57}.tag.w{background:#e8a05a}
+.empty{color:#999;text-align:center;padding:22px 0}.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.rs{background:#8a8a8a;color:#fff;border:0;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer;margin-left:8px;vertical-align:middle}
+
+.grid td,.grid th{text-align:center}.c0{background:#f4d6d6}.c1{background:#fbe9c9}.c2{background:#dff0e0}
+</style></head><body><div class="wrap">
+<h1>डेमो 4 · टेबल बुकिंग बॉट (कैफ़े और रेस्टोरेंट के लिए)<small>ग्राहक बनकर टेबल बुक कीजिए। हर बुकिंग के साथ दाईं तरफ़ ख़ाली टेबल अपने-आप घटती हैं। भरे हुए समय पर वेटिंग लिस्ट चलती है। <button class="rs" id="rs">फिर से शुरू</button></small></h1>
+<div class="phone"><div class="top">कैफ़े सरगम<small>Business account · online</small></div><div class="chat" id="chat"></div><div class="inp"><input id="in" placeholder="संदेश लिखें…" autocomplete="off"><button id="send">➤</button></div></div>
+<div class="panel"><h2>मैनेजर का स्क्रीन</h2><p class="s">कितनी टेबल बची हैं, और किसने कब बुक किया। फ़ोन पर बार-बार जवाब देने की ज़रूरत नहीं।</p>
+<div class="stats"><div>बुकिंग<b id="sB">0</b></div><div>वेटिंग<b id="sW">0</b></div><div>बड़े समूह<b id="sG">0</b></div></div>
+<div id="gr"></div><div id="tbl" style="margin-top:14px"><div class="empty">अभी कोई बुकिंग नहीं</div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> कैफ़े का नाम, टेबल की संख्या और भरे हुए समय नमूने के हैं। असली काम में आपकी असली टेबल और समय डाले जाते हैं, और बुकिंग मैनेजर के फ़ोन पर पहुँचती है।</div></div>
+<script>const chat=document.getElementById('chat'),inp=document.getElementById('in');
+const HD='०१२३४५६७८९';const dig=s=>s.replace(/[०-९]/g,c=>HD.indexOf(c));
+const isYes=t=>/^(हाँ|हां|हा|ha|haan|yes|y|ok|okay|सही|ठीक)/i.test(t.trim());
+const isNo=t=>/^(नहीं|नही|na|nahi|no|n|गलत)/i.test(t.trim());
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function btns(list,dimFn){const ex=document.createElement('div');ex.className='qr';list.forEach(o=>{const b=document.createElement('button');b.textContent=o;if(dimFn&&dimFn(o))b.className='dim';b.onclick=()=>handle(o);ex.appendChild(b);});return ex;}
+function phoneOk(t){const n=dig(t).replace(/[\s-]/g,'').replace(/^(\+91|0)/,'');return /^[6-9]\d{9}$/.test(n)?n:null;}
+function later(f,ms){setTimeout(f,ms||450);}
+document.getElementById('send').onclick=()=>{handle(inp.value);inp.value='';};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){handle(inp.value);inp.value='';}});
+
+const DAYS=['आज','कल','शनिवार','रविवार'],SLOTS=['दोपहर 12:30','दोपहर 2:00','शाम 5:00','रात 7:30','रात 9:00'];
+let cap,st,bk,n;
+function reset(){cap={};DAYS.forEach(d=>SLOTS.forEach(s=>cap[d+'|'+s]=3));cap['शनिवार|रात 7:30']=0;cap['रविवार|रात 7:30']=1;cap['आज|शाम 5:00']=0;bk=[];n=0;refresh();start();}
+function start(){chat.innerHTML='';st={s:'size'};say('नमस्ते! 🙏 कैफ़े सरगम में टेबल बुक करने के लिए मैं मदद करूँगा।\nकितने लोग आएँगे?','b',btns(['2','4','6','8']));}
+const need=sz=>Math.ceil(sz/4);
+function handle(t){t=t.trim();if(!t)return;say(t,'u');
+ if(st.s==='size'){const v=parseInt(dig(t).replace(/\D/g,''),10);if(!v||v<1||v>40){later(()=>say('कृपया 1 से 40 के बीच संख्या लिखिए, जैसे 4।','b'));return;}
+  st.size=v;st.s='day';later(()=>say((v>12?'इतने बड़े समूह के लिए मैनेजर आपको कॉल भी करेगा। 🙂\n':'')+'किस दिन आना है?','b',btns(DAYS)));return;}
+ if(st.s==='day'){if(!DAYS.includes(t)){later(()=>say('कृपया नीचे के विकल्पों में से दिन चुनिए।','b',btns(DAYS)));return;}
+  st.day=t;st.s='slot';later(askSlot);return;}
+ if(st.s==='slot'){const s=SLOTS.find(x=>t.startsWith(x));if(!s){later(askSlot);return;}
+  st.slot=s;
+  if(cap[st.day+'|'+s]<need(st.size)){st.s='full';later(()=>say('😔 '+st.day+' '+s+' पर सारी टेबल भर चुकी हैं।\nवेटिंग लिस्ट में नाम जोड़ दें (टेबल ख़ाली होते ही बता देंगे), या दूसरा समय देखें?','b',btns(['वेटिंग लिस्ट में जोड़ें','दूसरा समय'])));return;}
+  st.s='area';later(()=>say('✅ '+st.day+' '+s+' पर जगह है। कहाँ बैठना पसंद करेंगे?','b',btns(['AC के अंदर','बाहर खुली जगह','कोई भी'])));return;}
+ if(st.s==='full'){if(/वेटिंग/.test(t)){st.wait=true;st.area='कोई भी';st.s='name';later(()=>say('ठीक है, वेटिंग लिस्ट में जोड़ रहा हूँ। आपका नाम क्या है?','b'));}
+  else if(/दूसरा/.test(t)){st.s='slot';later(askSlot);}else later(()=>say('कृपया एक विकल्प चुनिए।','b',btns(['वेटिंग लिस्ट में जोड़ें','दूसरा समय'])));return;}
+ if(st.s==='area'){const a=['AC के अंदर','बाहर खुली जगह','कोई भी'];if(!a.includes(t)){later(()=>say('कृपया ऊपर के विकल्पों में से चुनिए।','b',btns(a)));return;}
+  st.area=t;st.s='name';later(()=>say('आपका नाम क्या है?','b'));return;}
+ if(st.s==='name'){if(t.length<2||/\d/.test(t)){later(()=>say('कृपया अपना नाम अक्षरों में लिखिए।','b'));return;}
+  st.name=t;st.s='phone';later(()=>say('आपका मोबाइल नंबर बताइए, बुकिंग की पुष्टि इसी पर भेजेंगे।','b'));return;}
+ if(st.s==='phone'){const p=phoneOk(t);if(!p){later(()=>say('यह नंबर सही नहीं लग रहा। 10 अंकों का मोबाइल नंबर लिखिए (6 से 9 से शुरू)।','b'));return;}
+  st.phone=p;finish();return;}
+ if(t==='नई बुकिंग'){start();return;}
+ later(()=>say('आपकी बुकिंग दर्ज हो चुकी है। नई बुकिंग के लिए नीचे का बटन या ऊपर "फिर से शुरू" दबाइए।','b',btns(['नई बुकिंग'])));}
+function askSlot(){say('कौन सा समय ठीक रहेगा? ('+st.day+')','b',btns(SLOTS.map(s=>s+(cap[st.day+'|'+s]<need(st.size)?' (फुल)':'')),o=>/फुल/.test(o)));}
+function finish(){n++;const b={id:'T-'+(100+n),name:st.name,phone:st.phone,size:st.size,day:st.day,slot:st.slot,area:st.area,wait:!!st.wait};
+ if(!b.wait)cap[b.day+'|'+b.slot]-=need(b.size);bk.unshift(b);st.s='done';
+ later(()=>say(b.wait?'📝 '+b.name+' जी, आप '+b.day+' '+b.slot+' की वेटिंग लिस्ट में हैं ('+b.size+' लोग)।\nटेबल ख़ाली होते ही इसी नंबर पर मैसेज आएगा।':'✅ बुकिंग पक्की! '+b.id+'\n'+b.name+' जी · '+b.size+' लोग\n'+b.day+' · '+b.slot+' · '+b.area+'\nआने से 2 घंटे पहले एक याद दिलाने वाला मैसेज भी आएगा।','b',btns(['नई बुकिंग'])),500);
+ refresh();}
+function refresh(){sB.textContent=bk.filter(b=>!b.wait).length;sW.textContent=bk.filter(b=>b.wait).length;sG.textContent=bk.filter(b=>b.size>12).length;
+ gr.innerHTML='<div style="font-size:12px;color:#6b6358;margin-bottom:4px">ख़ाली टेबल (हर समय पर कुल 3)</div><table class="grid"><tr><th></th>'+SLOTS.map(s=>'<th>'+s+'</th>').join('')+'</tr>'+DAYS.map(d=>'<tr><th>'+d+'</th>'+SLOTS.map(s=>{const c=cap[d+'|'+s];return '<td class="c'+Math.min(c,2)+'">'+(c?c:'फुल')+'</td>';}).join('')+'</tr>').join('')+'</table>';
+ tbl.innerHTML=bk.length?'<table><tr><th>नंबर</th><th>नाम</th><th>फ़ोन</th><th>लोग</th><th>दिन, समय</th><th>जगह</th><th></th></tr>'+bk.map(b=>'<tr><td>'+b.id+'</td><td>'+b.name+'</td><td>'+b.phone+'</td><td>'+b.size+'</td><td>'+b.day+', '+b.slot+'</td><td>'+b.area+'</td><td><span class="tag'+(b.wait?' w':'')+'">'+(b.wait?'वेटिंग':'पक्की')+'</span></td></tr>').join('')+'</table>':'<div class="empty">अभी कोई बुकिंग नहीं</div>';}
+rs.onclick=reset;reset();
+</script><script src="../demo-bar.js"></script></body></html>

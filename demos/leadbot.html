@@ -1,0 +1,61 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 3 · लीड पकड़ने वाला बॉट</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-top:8px}.tabs button{border:1px solid #075e54;background:#fff;color:#075e54;border-radius:16px;padding:6px 14px;cursor:pointer;font-size:14px}.tabs button.on{background:#075e54;color:#fff}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:600px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}.m{max-width:84%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}
+.inp{display:flex;gap:8px;padding:8px;background:#f0f0f0}.inp input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:15px}.inp button{border:0;background:#128c7e;color:#fff;border-radius:50%;width:42px;font-size:18px;cursor:pointer}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 12px;color:#6b6358;font-size:13px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#6b6358}.stats b{display:block;font-size:20px;color:#1c1c1c}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top}th{color:#6b6358;font-weight:500;font-size:12px}
+.tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;color:#fff}.hot{background:#d9534f}.warm{background:#e8a05a}.cold{background:#8a8a8a}
+.empty{color:#999;text-align:center;padding:22px 0}.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.wa{display:inline-block;margin-top:4px;background:#25d366;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;text-decoration:none}
+</style></head><body><div class="wrap">
+<h1>डेमो 3 · पूछताछ को लीड में बदलने वाला बॉट<small>कारोबार चुनिए, फिर ग्राहक बनकर बात कीजिए। दायीं तरफ़ लीड की सूची अपने-आप बनती है।</small>
+<div class="tabs"><button id="tC" class="on">🎓 कोचिंग सेंटर</button><button id="tR">🏠 रियल एस्टेट</button></div></h1>
+<div class="phone"><div class="top" id="ttl"></div><div class="chat" id="chat"></div><div class="inp"><input id="in" placeholder="संदेश लिखें…" autocomplete="off"><button id="send">➤</button></div></div>
+<div class="panel"><h2>लीड की सूची</h2><p class="s">पूरी जानकारी देने वाला हर ग्राहक यहाँ आता है, गरमी के हिसाब से छँटा हुआ। पहले "गरम" लीड को फ़ोन करें।</p>
+<div class="stats"><div>कुल लीड<b id="sN">0</b></div><div>गरम<b id="sH">0</b></div><div>बाक़ी सवाल-जवाब<b id="sQ">0</b></div></div><div id="tbl"><div class="empty">अभी कोई लीड नहीं</div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> सवाल-जवाब और लीड स्कोर अभी साधारण नियमों से चल रहे हैं, नमूने की फ़ीस/दाम गढ़े हुए हैं। असली में बॉट कारोबार की अपनी जानकारी (फ़ीस, बैच, प्रोजेक्ट) से AI के ज़रिए खुलकर जवाब देगा और लीड सीधे मालिक के WhatsApp या Google Sheet में जाएगी। लीड का नंबर सिर्फ़ तभी रखें जब ग्राहक ने ख़ुद दिया हो।</div>
+</div>
+<script>
+const CFG={
+ coach:{title:'सफलता कोचिंग क्लासेस',greet:'नमस्ते! 🙏 सफलता कोचिंग क्लासेस में आपका स्वागत है। मैं आपकी मदद के लिए हूँ।',
+  steps:[{k:'क्लास',q:'विद्यार्थी किस कक्षा में है?',opts:['9वीं','10वीं','11वीं','12वीं']},{k:'विषय',q:'किस विषय/स्ट्रीम की कोचिंग चाहिए?',opts:['गणित','विज्ञान','कॉमर्स','सभी विषय']},
+   {k:'नाम',q:'आपका नाम क्या है?'},{k:'फ़ोन',q:'आपका मोबाइल नंबर बताइए, हमारी टीम डेमो क्लास के लिए बात करेगी:',phone:1},{k:'समय',q:'फ़्री डेमो क्लास कब सुविधाजनक रहेगी?',opts:['इसी हफ़्ते','अगले हफ़्ते','बाद में बताऊँगा']}],
+  faq:[[/फ़ीस|फीस|fees?|कितना/,'फ़ीस कक्षा के हिसाब से ₹800 से ₹2,500 प्रति माह है (नमूना)। पहली क्लास फ़्री है।'],[/टाइम|समय|बैच|batch|timing/,'सुबह 7–9 और शाम 4–7 के बैच हैं (नमूना)।'],[/कहाँ|कहां|address|पता|location/,'हम मुख्य बाज़ार, दूसरी मंज़िल पर हैं (नमूना पता)।']],
+  hotWhen:l=>l['समय']==='इसी हफ़्ते',done:l=>'धन्यवाद '+l['नाम']+' जी! ✅ '+l['क्लास']+' ('+l['विषय']+') के लिए डेमो क्लास '+l['समय']+' रखी है। हमारी टीम '+l['फ़ोन']+' पर जल्द बात करेगी।'},
+ re:{title:'सुंदर होम्स · प्रॉपर्टी',greet:'नमस्ते! 🏠 सुंदर होम्स में आपका स्वागत है। घर या दुकान की तलाश में मैं मदद करूँगा।',
+  steps:[{k:'ज़रूरत',q:'आप क्या देख रहे हैं?',opts:['ख़रीदना','किराये पर']},{k:'बजट',q:'आपका अंदाज़न बजट?',opts:['30 लाख तक','30–60 लाख','60 लाख से ऊपर']},{k:'BHK',q:'कितने कमरे (BHK) चाहिए?',opts:['1 BHK','2 BHK','3 BHK']},
+   {k:'नाम',q:'आपका नाम क्या है?'},{k:'फ़ोन',q:'अपना मोबाइल नंबर बताइए, साइट विज़िट के लिए एजेंट फ़ोन करेगा:',phone:1},{k:'विज़िट',q:'साइट देखने कब आ सकते हैं?',opts:['इस वीकेंड','अगले हफ़्ते','अभी सिर्फ़ जानकारी चाहिए']}],
+  faq:[[/दाम|कीमत|price|rate|रेट/,'2 BHK की शुरुआत ₹38 लाख से है (नमूना दाम)।'],[/लोन|loan|emi/,'बैंक लोन की सुविधा है, हमारी टीम पूरी मदद करती है (नमूना)।'],[/कहाँ|कहां|location|लोकेशन|पता/,'प्रोजेक्ट शहर के मुख्य बाईपास के पास है (नमूना)।']],
+  hotWhen:l=>l['विज़िट']==='इस वीकेंड'&&l['बजट']!=='30 लाख तक'||l['विज़िट']==='इस वीकेंड',done:l=>'धन्यवाद '+l['नाम']+' जी! ✅ आपकी '+l['BHK']+' की ज़रूरत नोट कर ली। एजेंट '+l['फ़ोन']+' पर संपर्क करेगा।'}};
+let cfg,step,lead,leads=[],qcount=0;const chat=document.getElementById('chat'),inp=document.getElementById('in');
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function ask(){const s=cfg.steps[step];let ex=null;if(s.opts){ex=document.createElement('div');ex.className='qr';s.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>handle(o);ex.appendChild(b);});}setTimeout(()=>say(s.q,'b',ex),450);}
+function start(k){cfg=CFG[k];step=0;lead={};chat.innerHTML='';ttl.innerHTML=cfg.title+'<small>Business account · online</small>';tC.classList.toggle('on',k==='coach');tR.classList.toggle('on',k==='re');say(cfg.greet,'b');ask();}
+function handle(t){t=t.trim();if(!t)return;say(t,'u');
+  if(step>=cfg.steps.length){if(!faq(t,true))setTimeout(()=>say('आपकी जानकारी हमारे पास है। फ़ीस/दाम, समय या पता पूछ सकते हैं।','b'),400);return;}
+  if(faq(t,false))return;
+  const s=cfg.steps[step];
+  if(s.phone){const n=t.replace(/[\s-]/g,'').replace(/^(\+91|0)/,'');if(!/^[6-9]\d{9}$/.test(n)){setTimeout(()=>say('यह नंबर सही नहीं लग रहा। 10 अंकों का मोबाइल नंबर लिखिए।','b'),400);return;}lead[s.k]=n;}
+  else if(s.opts&&!s.opts.includes(t)){setTimeout(()=>say('कृपया ऊपर दिए विकल्पों में से चुनें।','b'),400);return;}
+  else lead[s.k]=t;
+  step++;if(step<cfg.steps.length)ask();else finish();}
+function faq(t,after){for(const [re,a] of cfg.faq)if(re.test(t)){qcount++;stats();if(!after)setTimeout(()=>{say(a,'b');if(step<cfg.steps.length)ask();},450);else setTimeout(()=>say(a,'b'),800);return true;}return false;}
+function finish(){const hot=cfg.hotWhen(lead);setTimeout(()=>say(cfg.done(lead),'b'),500);
+  const sc=hot?'hot':(/बाद में|सिर्फ़ जानकारी/.test(Object.values(lead).join(' '))?'cold':'warm');leads.unshift(Object.assign({sc,at:new Date()},lead));table();}
+function table(){const keys=cfg.steps.map(s=>s.k).filter(k=>k!=='नाम'&&k!=='फ़ोन');
+  tbl.innerHTML='<table><tr><th>नाम</th><th>फ़ोन</th><th>'+keys.join('</th><th>')+'</th><th>गरमी</th></tr>'+leads.map(l=>'<tr><td>'+(l['नाम']||'')+'</td><td>'+(l['फ़ोन']||'')+' <a class="wa" href="javascript:void(0)">WhatsApp</a></td>'+keys.map(k=>'<td>'+(l[k]||'–')+'</td>').join('')+'<td><span class="tag '+l.sc+'">'+({hot:'गरम',warm:'हल्का गरम',cold:'ठंडा'})[l.sc]+'</span></td></tr>').join('')+'</table>';stats();}
+function stats(){sN.textContent=leads.length;sH.textContent=leads.filter(l=>l.sc==='hot').length;sQ.textContent=qcount;}
+send.onclick=()=>{handle(inp.value);inp.value='';};inp.addEventListener('keydown',e=>{if(e.key==='Enter'){handle(inp.value);inp.value='';}});
+tC.onclick=()=>{leads=[];qcount=0;tbl.innerHTML='<div class="empty">अभी कोई लीड नहीं</div>';stats();start('coach');};
+tR.onclick=()=>{leads=[];qcount=0;tbl.innerHTML='<div class="empty">अभी कोई लीड नहीं</div>';stats();start('re');};
+start('coach');
+</script><script src="../demo-bar.js"></script></body></html>

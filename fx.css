@@ -1,0 +1,71 @@
+.hasrail{position:relative}
+.rail{position:absolute!important;left:6%;right:6%;top:-22px;height:3px;background:#ffffff14!important;border:0!important;padding:0!important;min-width:0!important;flex:none!important;border-radius:3px}
+.rail i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#25d366,#00d4aa,#7c5cff);border-radius:3px}
+.rail b{position:absolute;top:50%;left:calc(var(--p,0)*100%);width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 16px 6px #25d366aa}
+.steps>.gc,.flow>div:not(.ar2){transition:border-color .5s,box-shadow .5s,transform .5s,opacity .8s}
+.steps>.gc.lit,.flow>div.lit{border-color:#25d366aa;box-shadow:0 0 40px #25d36633;transform:translateY(-6px)}
+.sort{margin-bottom:26px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(100deg,#ff6b6b12,transparent 45%,#25d36616);overflow:hidden}
+.sort-h{display:flex;align-items:center;gap:14px;padding:16px 22px;font-weight:800}.sort-h span:first-child{color:#ff8f8f}.sort-h span:last-child{color:var(--g)}
+.sort-h i{flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,#25d366 calc(var(--p,0)*100%),#ff6b6b33 0)}
+.sort-b{position:relative;height:300px;margin:0 14px 16px}
+.sc1{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 18px;border-radius:14px;font-size:15px;background:#2a1215;border:1px solid #ff6b6b66;box-shadow:0 10px 30px #0008;transition:background .3s,border-color .3s,box-shadow .3s;will-change:transform}
+.sc1 em{font-style:normal;font-size:19px}.sc1.done{background:#0d2a1d;border-color:#25d366;box-shadow:0 0 24px #25d36644;min-width:min(300px,82%)}
+.fxc{transition:transform .25s ease-out,border-color .4s,box-shadow .4s,opacity .8s}
+.fxc.hot{border-color:#25d366aa!important;box-shadow:0 18px 60px #25d36633,inset 0 0 60px #25d36614;transform:scale(1.025)!important}
+.fxc.hot .ic{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg) scale(1.1)}}
+.fl>div{transition:.45s}.fl>div.lit{transform:translateY(-8px);border-color:var(--a);box-shadow:0 0 40px #ffb02055;background:#ffb02014}
+h2.sweep{animation:sw 1.3s ease-out;-webkit-mask-image:linear-gradient(100deg,#000 40%,#0006 50%,#000 60%);mask-image:linear-gradient(100deg,#000 40%,#0006 50%,#000 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+@keyframes sw{from{-webkit-mask-position:100% 0;mask-position:100% 0}}
+/* पूरी कहानी */
+#film{padding:96px 0 60px;position:relative}
+.fm{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center}
+.fm h2{margin-bottom:12px}
+.fm-screen{position:relative;border-radius:34px;padding:3px;background:#0a1714;overflow:hidden;box-shadow:0 40px 100px #000b,0 0 90px #25d36630;aspect-ratio:4/5}
+.fm-screen:before{content:"";position:absolute;inset:-60%;background:conic-gradient(#25d366,#00d4aa,#7c5cff,#ffb020,#25d366);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.fm-screen video{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:31px;background:#050b0a;cursor:pointer}
+.fm-play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:linear-gradient(135deg,#25d366,#00d4aa);color:#03231a;font-size:30px;cursor:pointer;box-shadow:0 0 0 0 #25d36688;animation:ripple 2s infinite}
+@keyframes ripple{to{box-shadow:0 0 0 28px #25d36600}}
+.fm-len{position:absolute;left:0;right:0;bottom:22px;text-align:center;pointer-events:none}.fm-len span{background:#000a;border-radius:30px;padding:5px 16px;font-size:14px}
+#film.playing .fm-play,#film.playing .fm-len{display:none}
+.fm-ch{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.fm-ch button{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;text-align:left;font:600 16px "Mukta",sans-serif;color:#dff3ec;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:12px 18px;cursor:pointer;transition:.3s}
+.fm-ch button em{font-style:normal;font-size:22px}.fm-ch button:hover,.fm-ch button.on{border-color:#25d36699;background:#25d36614;transform:translateX(6px)}
+.fm-ch button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#25d366,#00d4aa)}
+/* वेबसाइट बनती हुई */
+.build{position:relative}.build .tp,.build .hr,.build .gr>div,.build .bt>span{transition:.45s cubic-bezier(.2,.9,.3,1.3)}
+.build .tp:not(.made),.build .hr:not(.made),.build .gr>div:not(.made),.build .bt>span:not(.made){background:transparent!important;color:transparent!important;outline:1.5px dashed #00d4aa77;transform:scale(.96)}
+.build :not(.made) *{opacity:0}.build .tp:not(.made){border-radius:8px}
+.cur2{position:absolute;left:0;top:0;font-size:26px;transition:transform .3s ease-out;pointer-events:none;filter:drop-shadow(0 3px 4px #000)}
+@media(max-width:900px){
+.fm{grid-template-columns:1fr;gap:24px}.fm-side{display:contents}.fm-head{order:0}.fm-screen{order:1;width:100%;max-width:440px;margin:0 auto}
+.fm-ch{order:2;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}.fm-ch button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}.fm-ch button:hover,.fm-ch button.on{transform:none}
+#film{padding:64px 0 30px}
+.rail{display:none}
+.flow>div:not(.ar2),.steps>.gc{position:relative}.hasrail{padding-left:30px}
+.hasrail>.rail{display:block;left:6px;right:auto;top:0;bottom:0;height:auto;width:3px}
+.rail i{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}.rail b{left:50%;top:calc(var(--p,0)*100%)}
+.sort-b{height:380px}
+}
+
+/* पैकेज */
+.pks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pk{display:flex;flex-direction:column}.pk .tg{position:absolute;top:26px;right:22px;margin:0}
+.pk h3{font-size:26px;margin-bottom:6px}.pk.best{background:linear-gradient(160deg,#25d36626,#7c5cff1c 75%,#ffffff05);border-color:#25d36688}
+.pr{margin:18px 0 4px;padding:14px 0;border-block:1px solid var(--line)}.pr b{display:block;font-size:23px;line-height:1.3}.pr span{color:var(--g);font-size:14.5px;font-weight:600}
+.pk ul{list-style:none;margin:14px 0;padding:0;color:#bdd2cb;font-size:15.5px}.pk li{padding:5px 0 5px 26px;position:relative}.pk li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.pk .nt{font-size:14px;margin:auto 0 18px}.pk .btn{width:100%}.pk .lk{margin:16px auto 0}
+.cust{margin-top:26px;text-align:center;color:var(--mut)}.cust a{color:var(--g);font-weight:700;text-decoration:underline}
+/* वीडियो का पोस्टर और डेमो की सूची */
+.yp{width:100%;height:100%;border:0;cursor:pointer;background:#000 center/cover;display:grid;place-items:center}
+.yp i{font-style:normal;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:26px;padding-left:5px;background:linear-gradient(135deg,var(--g),var(--t));color:#03231a;box-shadow:0 10px 40px #000a}
+.yp:focus-visible,.dm a:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+.more{margin-top:22px}.dm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.dm a{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;color:inherit}.dm a:hover{border-color:#25d36677}
+.dm em{font-style:normal;font-size:24px}.dm b,.dm small{display:block;line-height:1.35}.dm small{color:var(--mut);font-size:13px}
+section[id]{scroll-margin-top:50px}
+@media(max-width:980px){.pks{grid-template-columns:1fr}.pk.best{order:-1}.dm{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.dm{grid-template-columns:1fr}.vt{flex-wrap:nowrap!important;overflow-x:auto!important}section[id]{scroll-margin-top:30px}}
+/* longer name in the top bar: on phones the round WhatsApp button already gives contact, so the bar keeps only name and menu */
+.wm{white-space:nowrap}
+@media(max-width:560px){nav .ls .btn{display:none}}

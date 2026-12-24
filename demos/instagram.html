@@ -1,0 +1,61 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 2 · Instagram पोस्ट और कैप्शन</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#f3ece0;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:320px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;margin-bottom:16px}.panel h2{margin:0 0 10px;font-size:16px}
+label{display:block;font-size:12.5px;color:#6b6358;margin:10px 0 3px}input,select{width:100%;padding:9px 10px;border:1px solid #cfc6b6;border-radius:8px;font-size:15px;background:#fff}
+.go{width:100%;margin-top:14px;border:0;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff;border-radius:10px;padding:12px;font-size:16px;cursor:pointer;font-weight:600}
+.out{display:grid;grid-template-columns:260px 1fr;gap:16px}@media(max-width:700px){.out{grid-template-columns:1fr}}
+.post{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;font-size:13px}.post .hd{padding:8px 10px;display:flex;gap:8px;align-items:center;font-weight:600}.av{width:26px;height:26px;border-radius:50%;background:linear-gradient(45deg,#f58529,#dd2a7b)}
+.img{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:14px}.img .e{font-size:84px}.img .n{font-size:22px;font-weight:800;margin-top:6px}.img .p{margin-top:6px;background:#fff;color:#222;border-radius:20px;padding:3px 14px;font-weight:700}
+.post .cp{padding:8px 10px;white-space:pre-wrap;line-height:1.45}.cap{border:1px solid #e5dccb;border-radius:10px;padding:10px 12px;margin-bottom:10px;white-space:pre-wrap;font-size:14.5px;line-height:1.5;background:#fffdf8}
+.cap button{display:block;margin-top:8px;border:1px solid #bbb;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.day{background:#f8f3e9;border-radius:8px;padding:8px;font-size:12.5px;line-height:1.35}.day b{display:block;color:#a05a00;margin-bottom:2px}
+.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#ece3d2;border-radius:8px;padding:10px 12px}
+</style></head><body><div class="wrap">
+<h1>डेमो 2 · रेस्टोरेंट के लिए Instagram पोस्ट + कैप्शन + महीने का कैलेंडर<small>दुकानदार सिर्फ़ डिश का नाम और दाम बताता है; बाक़ी काम AI करता है।</small></h1>
+<div class="panel"><h2>दुकानदार क्या भरता है</h2>
+<label>रेस्टोरेंट / ब्रांड</label><input id="rn" value="चाय-नाश्ता कैफ़े">
+<label>डिश</label><input id="dish" value="मसाला मैगी">
+<label>दाम (₹)</label><input id="price" value="60" inputmode="numeric">
+<label>पोस्ट किस बारे में है</label><select id="occ"><option value="new">नया आइटम</option><option value="offer">ऑफ़र / कॉम्बो</option><option value="fest">त्योहार</option><option value="daily">रोज़ की पोस्ट</option></select>
+<label>अंदाज़</label><select id="tone"><option value="fun">मज़ेदार</option><option value="desi">चटपटा-देसी</option><option value="prem">शांत और प्रीमियम</option></select>
+<label>भाषा</label><select id="lang"><option value="hi">हिंदी</option><option value="hn">Hinglish</option><option value="en">English</option></select>
+<button class="go" id="gen">✨ पोस्ट बनाओ</button></div>
+<div><div class="panel"><h2>तैयार पोस्ट</h2><div class="out"><div id="postbox"></div><div id="caps"></div></div></div>
+<div class="panel"><h2>इस महीने का कंटेंट कैलेंडर (हफ़्ते में 3 पोस्ट)</h2><div class="cal" id="cal"></div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> कैप्शन अभी तैयार साँचों से बन रहे हैं। असली सेवा में Harivansh AI की <u>असली फ़ोटो/वीडियो</u> से पोस्ट और 15 सेकंड की Reel बनाएगा, दुकान के अपने लहजे और ऑफ़र के हिसाब से, और दुकानदार की मंज़ूरी के बाद ही पोस्ट होगा। यहाँ का रंगीन कार्ड सिर्फ़ नमूना है।</div>
+</div>
+<script>
+const EM=[['मैगी','🍜'],['maggi','🍜'],['चाय','☕'],['chai','☕'],['कॉफ़ी','☕'],['coffee','☕'],['समोसा','🥟'],['samosa','🥟'],['वड़ा','🍔'],['पाव','🍔'],['सैंडविच','🥪'],['sandwich','🥪'],['पिज़्ज़ा','🍕'],['pizza','🍕'],['बिरयानी','🍛'],['biryani','🍛'],['पनीर','🧀'],['जलेबी','🥨'],['केक','🍰'],['cake','🍰'],['डोसा','🥞'],['dosa','🥞'],['आइसक्रीम','🍨'],['burger','🍔']];
+const emoji=d=>{d=d.toLowerCase();for(const [k,e] of EM)if(d.includes(k))return e;return '🍽️';};
+const GR={fun:['#ff9a3c','#ff3d6e'],desi:['#e8590c','#b02a00'],prem:['#2b2b2b','#6b4a2f']};
+const T={
+ hi:{new:['नया आया है! 🔥 {d} अब {r} में, सिर्फ़ ₹{p} में। पहला निवाला ही बता देगा क्यों।','{r} की नई पेशकश: {d} {e} दाम ₹{p}। आज ही चखिए, आपकी राय का इंतज़ार रहेगा।','मेन्यू में एक नया सितारा: {d}! ₹{p} में स्वाद का पूरा मज़ा। 😋'],
+  offer:['आज का धमाका! 💥 {d} सिर्फ़ ₹{p} में, बस आज के लिए। दोस्तों को टैग करें और साथ आएँ।','{d} के साथ कुछ मीठा या चाय फ़्री? 😍 ₹{p} से शुरू, सिर्फ़ {r} में।','ऑफ़र लंबा नहीं चलेगा! {d} ₹{p} में। जल्दी आइए। ⏰'],
+  fest:['त्योहार की ख़ुशियाँ, {d} के संग! 🪔 {r} की तरफ़ से सबको शुभकामनाएँ। ₹{p} में परिवार के साथ मज़ा लीजिए।','मिठास और स्वाद, दोनों हाज़िर हैं। 🎉 {d}, ₹{p}। {r} में आपका स्वागत है।','इस त्योहार, ख़ास बनाइए अपना दिन: {d} {e}, सिर्फ़ ₹{p}।'],
+  daily:['{e} आज क्या खाया जाए? जवाब सीधा है: {d}, ₹{p}। {r} में मिलिए।','रोज़ की भागदौड़ में एक सुकून का पल: {d}। ₹{p} में। ☕','पेट भी ख़ुश, जेब भी! {d} सिर्फ़ ₹{p} में।']},
+ hn:{new:['Naya aa gaya! 🔥 {d} ab {r} mein, sirf ₹{p} mein. Pehla bite hi bata dega kyun.','{r} ki new entry: {d} {e} ₹{p}. Aaj hi try karo aur batao kaisa laga!','Menu mein naya star: {d}! ₹{p} mein poora swaad. 😋'],
+  offer:['Aaj ka dhamaka! 💥 {d} sirf ₹{p} mein, bas aaj ke liye. Dost ko tag karo aur aa jao.','{d} ke saath kuch meetha ya chai free? 😍 ₹{p} se start, sirf {r} mein.','Offer lamba nahi chalega! {d} ₹{p} mein. Jaldi aao. ⏰'],
+  fest:['Tyohaar ki khushiyan, {d} ke sang! 🪔 {r} ki taraf se sabko shubhkaamnayein. ₹{p} mein family ke saath enjoy karo.','Mithaas aur swaad, dono hazir hain 🎉 {d}, ₹{p}. {r} mein swagat hai!','Is festival ko banao khaas: {d} {e}, sirf ₹{p}.'],
+  daily:['{e} Aaj kya khaaye? Jawab simple hai: {d}, ₹{p}. Milte hain {r} mein.','Bhaag-daud mein ek sukoon ka pal: {d}. ₹{p} mein. ☕','Pet bhi khush, pocket bhi! {d} sirf ₹{p} mein.']},
+ en:{new:['Just landed! 🔥 {d} is now at {r} for only ₹{p}. One bite and you will know why.','New at {r}: {d} {e} for ₹{p}. Come try it today and tell us what you think!','A new star on the menu: {d}! Full flavour, just ₹{p}. 😋'],
+  offer:['Today only! 💥 {d} at just ₹{p}. Tag a friend and come over.','{d} with something sweet on us? 😍 From ₹{p}, only at {r}.','This will not last long. {d} for ₹{p}. Hurry! ⏰'],
+  fest:['Festive joy, served with {d}! 🪔 Wishes from all of us at {r}. Enjoy with family for ₹{p}.','Sweet moments, great taste. 🎉 {d}, ₹{p}. Welcome to {r}!','Make this festival special: {d} {e}, only ₹{p}.'],
+  daily:['{e} What to eat today? Easy: {d}, ₹{p}. See you at {r}.','A small moment of calm in a busy day: {d}. ₹{p}. ☕','Happy tummy, happy wallet! {d} for just ₹{p}.']}};
+const TONEEND={fun:{hi:' 😄',hn:' 😄',en:' 😄'},desi:{hi:' जय हो स्वाद की! 🙌',hn:' Jai ho swaad ki! 🙌',en:' Desi taste, always. 🙌'},prem:{hi:'',hn:'',en:''}};
+function tags(r,d){const w=s=>s.replace(/[^\p{L}\p{M}\p{N}]/gu,'');return '#'+w(r)+' #'+w(d)+' #foodie #streetfood #cafelife #localfood #foodstagram';}
+function gen(){
+  const r=rn.value.trim()||'हमारा कैफ़े',d=dish.value.trim()||'आज की ख़ास डिश',p=price.value.replace(/\D/g,'')||'0',e=emoji(d),L=lang.value,O=occ.value,tn=tone.value;
+  const caps=T[L][O].map(s=>s.replaceAll('{r}',r).replaceAll('{d}',d).replaceAll('{p}',p).replaceAll('{e}',e)+(tn==='prem'?'':TONEEND[tn][L])+'\n\n'+tags(r,d));
+  const g=GR[tn];
+  postbox.innerHTML='<div class="post"><div class="hd"><div class="av"></div>'+r+'</div><div class="img" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')"><div class="e">'+e+'</div><div class="n">'+d+'</div><div class="p">₹'+p+'</div></div><div class="cp"><b>'+r+'</b> '+caps[0].split('\n')[0]+'</div></div>';
+  document.getElementById('caps').innerHTML='<div style="font-size:12.5px;color:#6b6358;margin-bottom:8px">तीन कैप्शन में से चुनिए:</div>'+caps.map((c,i)=>'<div class="cap" id="c'+i+'">'+c.replace(/</g,'&lt;')+'<button onclick="cp('+i+',this)">कॉपी करें</button></div>').join('');
+  const ideas=[['सोम','डिश की क्लोज़-अप फ़ोटो','📸'],['बुध','बनते हुए की 15 सेकंड की Reel','🎬'],['शुक्र','वीकेंड ऑफ़र का पोस्टर','💥'],['सोम','ग्राहक का रिव्यू (इजाज़त से)','⭐'],['बुध','"आप क्या खाएँगे?" पोल','📊'],['शुक्र','स्टाफ़ से मिलिए','👋'],['सोम','पुरानी रेसिपी की कहानी','📖'],['बुध',''+d+' बनाने का पर्दे के पीछे का वीडियो','🎥'],['शुक्र','कॉम्बो ऑफ़र: '+d+' + चाय','🥤'],['सोम','आज की ताज़ा सामग्री','🥬'],['बुध','दो डिश की टक्कर: आप किधर?','⚔️'],['शुक्र','महीने के ख़ास ग्राहक को धन्यवाद','🙏']];
+  cal.innerHTML=ideas.map((x,i)=>'<div class="day"><b>हफ़्ता '+(Math.floor(i/3)+1)+' · '+x[0]+'</b>'+x[2]+' '+x[1]+'</div>').join('');
+}
+function cp(i,b){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('c'+i).childNodes[0].textContent);b.textContent='✓ कॉपी हो गया';}
+gen_=document.getElementById('gen');gen_.onclick=gen;gen();
+</script><script src="../demo-bar.js"></script></body></html>

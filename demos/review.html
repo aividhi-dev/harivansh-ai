@@ -1,0 +1,76 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 1 · Google रिव्यू और फ़ीडबैक ऑटोमेशन</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:560px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button,.lk{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:15px;cursor:pointer}
+.lk{display:inline-block;margin-top:6px;border-radius:8px;background:#128c7e;color:#fff;border:0;text-decoration:none}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;margin-bottom:16px}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 12px;color:#6b6358;font-size:13px}
+.rev{border:1px solid #e2e2e2;border-radius:10px;padding:10px 12px;margin-bottom:10px}.rev .h{display:flex;justify-content:space-between;font-size:13px;color:#555}.st{color:#f4b400;letter-spacing:1px}
+.rev .t{margin:4px 0 8px;font-size:14.5px}.draft{background:#f1f8f1;border-left:4px solid #4caf50;border-radius:6px;padding:8px 10px;font-size:14px;margin-top:6px;white-space:pre-wrap}
+.draft.bad{background:#fff4f2;border-color:#d9534f}.btn{border:0;background:#1a73e8;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px;margin-right:6px}.btn.g{background:#2f7d32}.btn.o{background:#fff;color:#444;border:1px solid #bbb}
+.flag{display:inline-block;background:#d9534f;color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px}
+.alert{background:#fff4f2;border:1px solid #f0b4ad;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:8px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#6b6358}.stats b{display:block;font-size:20px;color:#1c1c1c}
+.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+</style></head><body><div class="wrap">
+<h1>डेमो 1 · ऑर्डर के बाद फ़ीडबैक + Google रिव्यू के जवाब<small>बायीं तरफ़ ग्राहक का WhatsApp, दायीं तरफ़ दुकानदार की स्क्रीन। पहले बटन दबाकर ऑर्डर पूरा होने का संदेश भेजिए।</small></h1>
+<div>
+ <div class="phone"><div class="top">चाय-नाश्ता कैफ़े <small>Business account</small></div><div class="chat" id="chat"></div></div>
+ <button class="btn" style="margin-top:10px" id="go">▶ ऑर्डर पूरा हुआ, फ़ीडबैक संदेश भेजो</button>
+</div>
+<div>
+ <div class="panel"><h2>आज का हाल</h2><p class="s">फ़ीडबैक जितना ज़्यादा आता है, Google पर रेटिंग उतनी भरोसेमंद बनती है।</p>
+  <div class="stats"><div>फ़ीडबैक आए<b id="sF">0</b></div><div>औसत रेटिंग<b id="sA">–</b></div><div>तुरंत ध्यान दें<b id="sB">0</b></div></div><div id="alerts"></div></div>
+ <div class="panel"><h2>Google पर आए रिव्यू · AI के बनाए जवाब</h2><p class="s">AI जवाब का मसौदा बनाता है। आप देखकर "प्रकाशित करें" दबाते हैं (अपने-आप नहीं छपता)।</p><div id="revs"></div></div>
+</div>
+<div class="note"><b>यह एक डेमो है।</b> Google रिव्यू और WhatsApp असली नहीं जुड़े; रिव्यू नमूने के हैं। जवाब अभी नियमों से बनते हैं, असली में AI मॉडल दुकान के लहजे में लिखेगा। <b>नियम की बात:</b> Google सिर्फ़ ख़ुश ग्राहकों से रिव्यू माँगने (review gating) की मनाही करता है, इसलिए यहाँ <u>हर ग्राहक</u> को रिव्यू का लिंक जाता है। कम रेटिंग वालों के लिए अलग से दुकानदार को सूचना जाती है, ताकि वह माफ़ी माँगकर मामला सुलझा सके।</div>
+</div>
+<script>
+const chat=document.getElementById('chat');let fb=[];
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function bot(t,ex,ms=500){setTimeout(()=>say(t,'b',ex),ms);}
+document.getElementById('go').onclick=()=>{
+  const w=document.createElement('div');w.className='qr';
+  [['😡',1],['😕',2],['😐',3],['🙂',4],['😍',5]].forEach(([e,n])=>{const b=document.createElement('button');b.textContent=e+' '+n;b.onclick=()=>rate(n);w.appendChild(b);});
+  say('नमस्ते राहुल जी! 🙏 आपका ऑर्डर #101 तैयार था। हमारी सेवा कैसी लगी? एक बटन दबाकर बताइए:','b',w);};
+function rate(n){say(n+' ⭐','u');fb.push(n);
+  const link=document.createElement('a');link.className='lk';link.textContent='Google पर रिव्यू लिखें';link.href='javascript:void(0)';
+  if(n>=4){bot('धन्यवाद! 😊 आपको अच्छा लगा, हमें बहुत ख़ुशी हुई।\nअगर आप दो मिनट निकालकर Google पर लिख दें तो छोटे दुकानदार को बड़ी मदद मिलेगी 👇',link);}
+  else{bot('माफ़ कीजिए, हम आपकी उम्मीद पर खरे नहीं उतरे। 🙏\nक्या ग़लत हुआ, एक लाइन में बता दें? हमारे मालिक ख़ुद आपसे बात करेंगे।\n(आप चाहें तो अपनी राय Google पर भी लिख सकते हैं 👇)',link);
+    const al=document.createElement('div');al.className='alert';al.innerHTML='⚠️ <b>राहुल जी</b> ने '+n+'★ दिया। कृपया आज ही उन्हें फ़ोन करें। (दुकानदार के फ़ोन पर भी यही संदेश जाएगा)';document.getElementById('alerts').prepend(al);}
+  stats();document.getElementById('go').disabled=true;}
+function stats(){document.getElementById('sF').textContent=fb.length;document.getElementById('sA').textContent=fb.length?(fb.reduce((a,b)=>a+b,0)/fb.length).toFixed(1):'–';document.getElementById('sB').textContent=fb.filter(x=>x<=3).length;}
+/* --- review replies --- */
+const REVIEWS=[
+ {n:'अमित शर्मा',s:5,t:'चाय एकदम कड़क और समोसा गरम मिला। स्टाफ़ भी बहुत अच्छा है!'},
+ {n:'Priya K.',s:4,t:'Good place, maggi was tasty but had to wait 20 minutes.'},
+ {n:'सुरेश पटेल',s:2,t:'ऑर्डर देर से आया और चाय ठंडी थी। मज़ा नहीं आया।'},
+ {n:'Neha Singh',s:1,t:'Very rude behaviour from the counter guy. Never coming back.'},
+ {n:'रवि कुमार',s:5,t:'Best vada pav in the area, घर जैसा स्वाद।'}];
+const has=(t,w)=>w.some(x=>t.toLowerCase().includes(x));
+function draft(r){
+  const hi=/[\u0900-\u097F]/.test(r.t),first=r.n.split(' ')[0];
+  const items=[['चाय','chai','tea'],['समोसा','samosa'],['maggi','मैगी'],['vada pav','वड़ा पाव'],['coffee','कॉफ़ी']].filter(w=>has(r.t,w)).map(w=>w[0]);
+  const it=items.length?items.join(' और '):null;
+  const late=has(r.t,['देर','wait','late','slow']),cold=has(r.t,['ठंडी','cold']),rude=has(r.t,['rude','बदतमीज़','behaviour']);
+  if(r.s>=4){return hi?'धन्यवाद '+first+' जी! 🙏 '+(it?'आपको '+it+' पसंद आया, यह जानकर ':'आपकी बात पढ़कर ')+'बहुत ख़ुशी हुई। टीम तक आपकी तारीफ़ पहुँचा दी है। फिर पधारिए!'
+     :'Thank you '+first+'! 😊 So glad you enjoyed'+(it?' the '+it:' your visit')+(late?'. Sorry about the wait, we are working to be faster':'')+'. See you again soon!';}
+  const why=rude?'काउंटर पर आपके साथ हुए व्यवहार':(late&&cold?'देरी और ठंडी चाय':late?'देरी':cold?'ठंडी चाय':'आपका अनुभव');
+  return hi||!rude?'नमस्ते '+first+' जी, '+why+' के लिए हमें सच में खेद है। 🙏 यह हमारे स्तर के अनुरूप नहीं था। हमने इसे टीम के साथ उठाया है। कृपया हमें 98XXXXXXXX पर संदेश करें, हम आपका अगला ऑर्डर ठीक करना चाहते हैं।'
+    :'Hi '+first+', we are truly sorry about your experience at our counter. This is not the standard we want. Please message us on 98XXXXXXXX so the owner can personally make it right.';
+}
+const rv=document.getElementById('revs');
+REVIEWS.forEach((r,i)=>{const d=document.createElement('div');d.className='rev';
+  d.innerHTML='<div class="h"><span><b>'+r.n+'</b> <span class="st">'+'★'.repeat(r.s)+'☆'.repeat(5-r.s)+'</span>'+(r.s<=2?'<span class="flag">ध्यान दें</span>':'')+'</span><span>Google</span></div><div class="t">'+r.t+'</div><div class="act"></div><div class="dr"></div>';
+  const b=document.createElement('button');b.className='btn';b.textContent='✨ AI जवाब बनाओ';
+  b.onclick=()=>{b.remove();const dr=d.querySelector('.dr');const x=document.createElement('div');x.className='draft'+(r.s<=2?' bad':'');x.contentEditable=true;x.textContent=draft(r);dr.appendChild(x);
+    const p=document.createElement('button');p.className='btn g';p.textContent='✓ प्रकाशित करें';p.style.marginTop='6px';p.onclick=()=>{x.contentEditable=false;p.textContent='✓ प्रकाशित (नकली)';p.disabled=true;};dr.appendChild(p);};
+  d.querySelector('.act').appendChild(b);rv.appendChild(d);});
+say('यहाँ ग्राहक को ऑर्डर के बाद संदेश जाएगा। ऊपर बटन दबाइए।','b');
+</script><script src="../demo-bar.js"></script></body></html>

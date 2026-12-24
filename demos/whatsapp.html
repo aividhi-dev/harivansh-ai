@@ -1,0 +1,134 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp ऑर्डर बॉट · डेमो</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1000px;margin:0 auto;padding:18px;display:grid;grid-template-columns:380px 1fr;gap:20px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:640px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:82%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}
+.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.qr button,.pay{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}
+.pay{background:#128c7e;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;margin-top:6px;display:block}
+.inp{display:flex;gap:8px;padding:8px;background:#f0f0f0}.inp input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:15px}
+.inp button{border:0;background:#128c7e;color:#fff;border-radius:50%;width:42px;font-size:18px;cursor:pointer}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002}
+.panel h2{margin:0 0 4px;font-size:17px}.panel p{margin:0 0 12px;color:#6b6358;font-size:13px}
+.ord{border:1px solid #ddd;border-left:5px solid #e8a05a;border-radius:8px;padding:10px 12px;margin-bottom:10px}.ord.done{border-left-color:#4caf50;opacity:.75}
+.ord b{font-size:15px}.ord .t{color:#6b6358;font-size:12px}.ord button{margin-top:6px;border:0;background:#2f7d32;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.empty{color:#999;font-size:14px;padding:20px 0;text-align:center}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#6b6358}.stats b{display:block;font-size:20px;color:#1c1c1c}
+.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.reset{float:right;font-size:12px;border:1px solid #bbb;background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
+</style></head><body><div class="wrap">
+<h1>WhatsApp ऑर्डर बॉट · लाइव डेमो<small>"Hi" लिखिए, फिर नंबर से ऑर्डर दीजिए: 1x2, 3x1 (नाम लिखकर भी चलेगा: "दो चाय और एक समोसा")</small></h1>
+<div class="phone"><div class="top">चाय-नाश्ता कैफ़े <small>Business account · online</small></div>
+<div class="chat" id="chat"></div>
+<div class="inp"><input id="in" placeholder="संदेश लिखें…" autocomplete="off"><button id="send">➤</button></div></div>
+<div class="panel"><button class="reset" onclick="location.reload()">फिर से शुरू</button><h2>दुकानदार का डैशबोर्ड</h2><p>पेमेंट होते ही ऑर्डर यहाँ आता है (असली में दुकानदार के फ़ोन पर संदेश भी जाएगा)।</p>
+<div class="stats"><div>आज के ऑर्डर<b id="sN">0</b></div><div>कुल कमाई<b id="sR">₹0</b></div><div>तैयार करने बाकी<b id="sP">0</b></div></div>
+<div id="orders"><div class="empty">अभी कोई ऑर्डर नहीं</div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> UPI पेमेंट नकली है (बटन दबाने पर "भुगतान हो गया" मान लिया जाता है)। असली में Razorpay/Cashfree का लिंक और webhook लगेगा, और संदेश WhatsApp Business API से जाएँगे। ऑर्डर समझने का हिस्सा अभी सिर्फ़ मेन्यू से मिलाने वाले नियमों पर चलता है, AI मॉडल अगला कदम है।</div>
+</div>
+<script>
+// Order bot logic: menu-matched parsing (Hindi / Hinglish / English). No external service.
+const MENU=[
+ {id:'chai',name:'चाय',price:15,al:['चाय','चा','chai','chay','tea']},
+ {id:'coffee',name:'कॉफ़ी',price:30,al:['कॉफ़ी','कॉफी','कोफी','coffee','kofi']},
+ {id:'samosa',name:'समोसा',price:20,al:['समोसा','समोसे','samosa','samose']},
+ {id:'vadapav',name:'वड़ा पाव',price:25,al:['वड़ा पाव','वडा पाव','वड़ापाव','vada pav','vadapav']},
+ {id:'sandwich',name:'सैंडविच',price:60,al:['सैंडविच','सैंडविच','sandwich']},
+ {id:'maggi',name:'मैगी',price:50,al:['मैगी','मैगि','maggi']}];
+const NUM={'एक':1,'ek':1,'one':1,'1':1,'दो':2,'do':2,'two':2,'2':2,'तीन':3,'teen':3,'three':3,'3':3,'चार':4,'char':4,'chaar':4,'four':4,'4':4,
+ 'पाँच':5,'पांच':5,'paanch':5,'panch':5,'five':5,'5':5,'छह':6,'छः':6,'chhe':6,'six':6,'6':6,'सात':7,'saat':7,'seven':7,'7':7,'आठ':8,'aath':8,'eight':8,'8':8,'नौ':9,'nau':9,'nine':9,'9':9,'दस':10,'das':10,'ten':10,'10':10};
+const norm=s=>s.toLowerCase().replace(/[।.!?,]/g,' ').replace(/\s+/g,' ').trim();
+function parseOrder(text){
+  const t=' '+norm(text)+' ';
+  const parts=t.split(/\s(?:और|aur|and|plus|\+|,)\s|,/).map(x=>x.trim()).filter(Boolean);
+  const items=[],unknown=[];
+  for(const p of parts){
+    let found=null;
+    for(const m of MENU)for(const a of m.al){if((' '+p+' ').includes(' '+a.toLowerCase()+' ')&&(!found||a.length>found.a.length))found={m,a};}
+    const words=p.split(' ');let qty=null;
+    for(const w of words){if(NUM[w]!==undefined){qty=NUM[w];break;}}
+    if(found){const ex=items.find(i=>i.id===found.m.id);if(ex)ex.qty+=qty||1;else items.push({id:found.m.id,name:found.m.name,price:found.m.price,qty:qty||1});}
+    else if(words.some(w=>w.length>1&&NUM[w]===undefined&&!/^(मुझे|मेरे|को|चाहिए|दे|दीजिए|दीजिये|do|please|plz|bhai|भाई|भैया|ek|order|karna|करना|है|चाहिये)$/.test(w)))unknown.push(p);
+  }
+  return {items,unknown};
+}
+
+// Numbered ordering: "1x2, 3x1" = item no. 1 qty 2, item no. 3 qty 1. Returns null if the text is not purely numeric.
+const MAXQ=20;
+function parseNumbered(text){
+  let t=text.toLowerCase().trim().replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c));
+  t=t.replace(/\s(और|aur|and)\s/g,',').replace(/^(और|aur|and)\s/,'');
+  if(!/^[\d\s,;x×*=:+\-–\n]+$/.test(t)||!/\d/.test(t))return null;
+  let groups=t.split(/[,;+\n]/).map(x=>x.trim()).filter(Boolean);
+  if(groups.length===1){const n=groups[0].match(/\d+/g);if(n.length>2&&n.length%2===0){groups=[];for(let i=0;i<n.length;i+=2)groups.push(n[i]+' '+n[i+1]);}}
+  const items=[],errors=[],warns=[];
+  for(const g of groups){
+    const n=g.match(/\d+/g);
+    if(!n){continue;}
+    if(n.length>2){errors.push('"'+g+'" समझ नहीं आया (एक बार में एक जोड़ी: नंबर × मात्रा)');continue;}
+    const no=+n[0],q=n.length===2?+n[1]:1;
+    if(no<1||no>MENU.length){errors.push('नंबर '+no+' मेन्यू में नहीं है (1 से '+MENU.length+' तक चुनें)');continue;}
+    if(q<1||q>MAXQ){errors.push(MENU[no-1].name+' की मात्रा '+q+' ठीक नहीं ('+'1 से '+MAXQ+' तक)');continue;}
+    const m=MENU[no-1],ex=items.find(i=>i.id===m.id);
+    if(ex){ex.qty+=q;warns.push('नंबर '+no+' ('+m.name+') दो बार आया, मात्रा जोड़ दी');}else items.push({no,id:m.id,name:m.name,price:m.price,qty:q});
+    if(items.find(i=>i.id===m.id).qty>MAXQ)errors.push(m.name+' की कुल मात्रा '+MAXQ+' से ज़्यादा हो गई');
+  }
+  if(!items.length&&!errors.length)errors.push('कोई नंबर समझ नहीं आया');
+  return {items,errors,warns};
+}
+const total=items=>items.reduce((s,i)=>s+i.price*i.qty,0);
+const isYes=s=>/^(हाँ|हां|ha|haan|han|yes|y|ok|okay|ठीक|कन्फ़र्म|confirm|सही)(?=\s|$)/.test(norm(s));
+const isNo=s=>/^(नहीं|nahi|no|n|cancel|रद्द|कैंसिल)(?=\s|$)/.test(norm(s));
+const isHi=s=>/^(hi|hello|hey|hii+|नमस्ते|हेलो|हाय|menu|मेन्यू)(?=\s|$)/.test(norm(s));
+if(typeof module!=='undefined')module.exports={parseNumbered,parseOrder,total,isYes,isNo,isHi,MENU};
+
+</script>
+<script>
+const chat=document.getElementById('chat'),inp=document.getElementById('in');
+let state='idle',cur=null,seq=100,orders=[];
+function say(text,who,extra){const d=document.createElement('div');d.className='m '+who;d.textContent=text;if(extra)d.appendChild(extra);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function qr(opts){const w=document.createElement('div');w.className='qr';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>handle(o);w.appendChild(b);});return w;}
+const menuText='नमस्ते! 🙏 चाय-नाश्ता कैफ़े में स्वागत है।\n\n'+MENU.map((m,i)=>(i+1)+'. '+m.name+' — ₹'+m.price).join('\n')+'\n\nऑर्डर ऐसे भेजिए: नंबर x मात्रा\nजैसे  1x2, 3x1  (यानी 1 नंबर की 2 और 3 नंबर की 1)\nसिर्फ़ नंबर लिखा तो मात्रा 1 मानी जाएगी।';
+function bill(items){return items.map(i=>(i.no?'['+i.no+'] ':'')+i.qty+' × '+i.name+' = ₹'+i.price*i.qty).join('\n')+'\n\nकुल बिल: ₹'+total(items);}
+function bot(text,extra,delay=500){setTimeout(()=>say(text,'b',extra),delay);}
+function handle(text){
+  text=text.trim();if(!text)return;say(text,'u');
+  if(state==='pay'){bot('पेमेंट लिंक ऊपर है, उसे दबाइए। नया ऑर्डर बदलना हो तो "रद्द" लिखें।');if(isNo(text)){state='idle';cur=null;bot('ऑर्डर रद्द कर दिया। नया ऑर्डर बताइए।');}return;}
+  if(state==='confirm'){
+    if(isYes(text)){state='pay';const b=document.createElement('button');b.className='pay';b.textContent='UPI से ₹'+total(cur)+' चुकाएँ';b.onclick=()=>pay(b);
+      bot('ठीक है! पेमेंट के लिए यह लिंक दबाइए 👇',b);return;}
+    if(isNo(text)){state='idle';cur=null;bot('ठीक है, ऑर्डर रद्द। फिर से बताइए क्या चाहिए?');return;}
+  }
+  if(isHi(text)&&state==='idle'){bot(menuText);return;}
+  const nr=parseNumbered(text);
+  if(nr){
+    if(nr.errors.length){bot('⚠️ ऑर्डर में गड़बड़ मिली, कुछ भी जोड़ा नहीं गया:\n• '+nr.errors.join('\n• ')+'\n\nपूरा ऑर्डर फिर से भेजिए, जैसे: 1x2, 3x1');return;}
+    cur=nr.items;state='confirm';
+    bot('आपने यह चुना है, एक बार ध्यान से देख लीजिए:\n'+bill(cur)+(nr.warns.length?'\n\n⚠️ '+nr.warns.join('; '):'')+'\n\nसब सही है? गलती हो तो "नहीं" दबाकर दोबारा भेजें।',qr(['हाँ, सही है','नहीं']));return;}
+  const r=parseOrder(text);
+  if(!r.items.length){bot(r.unknown.length?'माफ़ कीजिए, "'+r.unknown[0]+'" हमारे मेन्यू में नहीं है। मेन्यू से चुनें:\n'+MENU.map(m=>m.name).join(', '):'समझ नहीं आया। जैसे लिखिए: "दो चाय और एक समोसा"');return;}
+  cur=r.items;state='confirm';
+  let msg='आपका ऑर्डर:\n'+bill(cur);
+  if(r.unknown.length)msg+='\n\n⚠️ "'+r.unknown.join('", "')+'" मेन्यू में नहीं मिला, इसे छोड़ दिया।';
+  msg+='\n\nकन्फ़र्म करें?';bot(msg,qr(['हाँ','नहीं']));
+}
+function pay(btn){btn.disabled=true;btn.textContent='✓ भुगतान हो गया';btn.style.background='#4caf50';state='idle';
+  const o={id:++seq,items:cur,sum:total(cur),at:new Date(),done:false};orders.unshift(o);cur=null;render();
+  bot('✅ भुगतान मिल गया! ऑर्डर #'+o.id+' कन्फ़र्म।\n⏱ 15 मिनट में तैयार। धन्यवाद!',null,700);}
+function render(){const el=document.getElementById('orders');
+  el.innerHTML=orders.length?'':'<div class="empty">अभी कोई ऑर्डर नहीं</div>';
+  orders.forEach(o=>{const d=document.createElement('div');d.className='ord'+(o.done?' done':'');
+    d.innerHTML='<b>ऑर्डर #'+o.id+' · ₹'+o.sum+' (UPI ✓ भुगतान हो चुका)</b><div class="t">'+o.at.toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})+'</div><div>'+o.items.map(i=>i.qty+' × '+i.name).join(', ')+'</div>';
+    if(!o.done){const b=document.createElement('button');b.textContent='तैयार है ✓';b.onclick=()=>{o.done=true;render();say('🍽 आपका ऑर्डर #'+o.id+' तैयार है, काउंटर से ले लीजिए!','b');};d.appendChild(b);}
+    el.appendChild(d);});
+  document.getElementById('sN').textContent=orders.length;document.getElementById('sR').textContent='₹'+orders.reduce((s,o)=>s+o.sum,0);document.getElementById('sP').textContent=orders.filter(o=>!o.done).length;}
+document.getElementById('send').onclick=()=>{handle(inp.value);inp.value='';};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){handle(inp.value);inp.value='';}});
+say('अभी चैट खाली है। शुरू करने के लिए:','b',qr(['Hi']));
+</script><script src="../demo-bar.js"></script></body></html>

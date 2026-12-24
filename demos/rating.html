@@ -1,0 +1,87 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 7 · ग्राहक की बात, टेबल पर ही</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1080px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:600px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.view{display:none;flex:1;min-height:0;flex-direction:column}.view.on{display:flex}
+/* table */
+#vT{background:linear-gradient(#f3e7d3,#e8d6b8);align-items:center;justify-content:center;gap:16px;padding:18px;text-align:center}
+.tbl{width:290px;height:120px;border-radius:50% / 40%;background:#b98750;box-shadow:inset 0 -8px 0 #a1733f,0 10px 0 #7e5a30;display:flex;align-items:center;justify-content:center;gap:14px;font-size:34px}
+.tent{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 18px #0003;width:250px}.tent b{font-size:18px;display:block}.tent small{color:#6b6358}
+.qrbox{width:120px;height:120px;margin:8px auto;background:#fff;border:5px solid #1c1c1c;border-radius:8px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);padding:5px;gap:1px}.qrbox i{background:#1c1c1c}.qrbox i.o{background:transparent}
+.tn{font-weight:800;color:#7e5a30;font-size:15px}
+.go{border:0;background:#128c7e;color:#fff;border-radius:24px;padding:11px 22px;font-size:16px;cursor:pointer;font-weight:600}
+/* chat */
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}.m{max-width:88%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}.m.mg{background:#fff7e0;align-self:flex-start;border-left:3px solid #e8a05a}
+.day{align-self:center;background:#e1ddd2;color:#5a5448;border-radius:10px;font-size:12px;padding:3px 12px;margin:4px 0}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}.qr.st button{font-size:19px;padding:4px 9px}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;align-self:start;min-height:600px}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 10px;color:#6b6358;font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid #eee}.tabs button{border:0;background:none;padding:8px 12px;font-size:14.5px;cursor:pointer;color:#6b6358;border-bottom:3px solid transparent;font-weight:600}.tabs button.on{color:#075e54;border-color:#128c7e}.tabs b{background:#d9534f;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:5px}
+.pg{display:none}.pg.on{display:block}.empty{color:#999;text-align:center;padding:30px 0}
+.card{border:1px solid #f0c27a;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff8e8;animation:pop .5s}.card.ok{background:#eefaf1;border-color:#9bd5ac}.card.inv{background:#f1f6ff;border-color:#a9c3ee}@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.card .hd{display:flex;justify-content:space-between;font-weight:700;margin-bottom:5px}.card .ln{font-size:14.5px;line-height:1.5}.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:13px;color:#6b6358}
+.tag{display:inline-block;border-radius:10px;padding:1px 10px;font-size:12px;color:#fff;background:#d9534f}.tag.g{background:#2e8b57}.tag.b{background:#3b72d0}
+.act{border:0;background:#128c7e;color:#fff;border-radius:16px;padding:7px 14px;font-size:14px;cursor:pointer;font-weight:600}
+.big{font-weight:700;color:#075e54}
+.tm{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:#6b6358}.tm button{border:1px dashed #8a8a8a;background:#fff;border-radius:14px;padding:5px 12px;cursor:pointer;font-size:13px}
+/* report */
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.kp div{background:#f6f2e9;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#6b6358}.kp b{display:block;font-size:24px;color:#1c1c1c}
+.box{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:12px}.box h3{margin:0 0 8px;font-size:14px}.box small{color:#6b6358}
+svg{width:100%;height:150px;display:block}
+.bars div{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}.bars span.t{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bars span.t i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a05a,#d9534f);border-radius:6px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.rs{background:#8a8a8a;color:#fff;border:0;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer;margin-left:8px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<h1>डेमो 7 · ग्राहक की बात, टेबल पर ही <button class="rs" id="rs">फिर से शुरू</button><small>ग्राहक बनकर टेबल का QR स्कैन कीजिए और स्टार चुनिए। दाईं तरफ़ मैनेजर को उसी पल अलर्ट मिलेगा।</small></h1>
+<div class="phone"><div class="top" id="topt">ग्राहक का फ़ोन<small>टेबल 7</small></div>
+ <div class="view on" id="vT"><div class="tbl">🍽️ ☕ 🍰</div><div class="tent"><span class="tn">टेबल 7</span><b>आज का अनुभव कैसा रहा?</b><div class="qrbox" id="qrb"></div><small>स्कैन कीजिए, 10 सेकंड लगते हैं</small></div><button class="go" id="scan">📷 QR स्कैन करें</button></div>
+ <div class="view" id="vC"><div class="chat" id="chat"></div></div></div>
+<div class="panel"><h2>मैनेजर का स्क्रीन</h2><p class="s">ग्राहक की बात आपके फ़ोन पर, उसी पल।</p>
+ <div class="tabs"><button class="on" id="t1">अलर्ट<b id="bn" style="display:none">0</b></button><button id="t2">फिर बुलाइए<b id="bi" style="display:none">0</b></button><button id="t3">रिपोर्ट</button></div>
+ <div class="pg on" id="p1"><div id="al"><div class="empty">अभी कोई अलर्ट नहीं</div></div></div>
+ <div class="pg" id="p2"><div id="iv"><div class="empty">अभी कोई नहीं</div></div></div>
+ <div class="pg" id="p3"><div class="kp"><div>इस महीने फ़ीडबैक<b id="k1">0</b></div><div>मौक़े पर सुलझे<b id="k2">0</b></div><div>फिर आए ग्राहक<b id="k3">0</b></div></div>
+  <div class="box"><h3>आपके QR फ़ीडबैक का औसत स्टार <small>(हफ़्ता-दर-हफ़्ता)</small></h3><svg viewBox="0 0 400 150" id="sv"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25d36655"/><stop offset="1" stop-color="#25d36600"/></linearGradient></defs><g id="gr"></g><path id="ar" fill="url(#ga)"/><path id="ln" fill="none" stroke="#128c7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle id="dt" r="6" fill="#128c7e" stroke="#fff" stroke-width="3" cx="-10" cy="-10"/><text id="vl" font-size="17" font-weight="800" fill="#075e54" x="-50" y="-50"></text></svg></div>
+  <div class="box"><h3>बार-बार आने वाली शिकायतें <small>(पहला हफ़्ता → आठवाँ हफ़्ता)</small></h3><div class="bars" id="br"></div></div></div></div>
+<div class="tm"><span>डेमो में समय आगे बढ़ाइए:</span><button id="d1">⏭ अगला दिन</button><button id="d2">⏭ 2 हफ़्ते बाद</button></div>
+<div class="note"><b>यह एक डेमो है।</b> रिपोर्ट के आँकड़े नमूना हैं। असली काम में आपके अपने ग्राहकों का फ़ीडबैक दिखता है, और नतीजे हर कारोबार में अलग होते हैं। असली काम में ग्राहक की सहमति से ही उन्हें आगे संदेश भेजे जाते हैं।</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);const WEEKS=[3.4,3.5,3.7,3.8,4.0,4.1,4.3,4.4];
+const BARS=[['खाना देर से',9,3],['खाना ठंडा',6,2],['स्टाफ़ का व्यवहार',4,2],['साफ़-सफ़ाई',3,1]];
+let st,cur,items,fb=0,solved=0,back=0,al,iv,day;
+const pat='111111101100001111110101010110100001101101110010101101011101011011100001111110101010111111'.split('');
+$('qrb').innerHTML=pat.slice(0,81).map(c=>'<i class="'+(c==='1'?'':'o')+'"></i>').join('');
+function show(v,t,s){['vT','vC'].forEach(x=>$(x).classList.toggle('on',x===v));$('topt').innerHTML=t+'<small>'+s+'</small>';}
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function dayl(t){const d=document.createElement('div');d.className='day';d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function btns(list,fn,cls){const ex=document.createElement('div');ex.className='qr '+(cls||'');list.forEach(o=>{const b=document.createElement('button');b.textContent=o;if(cls==='st')b.setAttribute('aria-label',o.length+' स्टार');b.onclick=()=>fn(o);ex.appendChild(b);});return ex;}
+const later=(f,ms)=>setTimeout(f,ms||600);
+function tab(n){[1,2,3].forEach(i=>{$('t'+i).classList.toggle('on',i===n);$('p'+i).classList.toggle('on',i===n);});if(n===3)report();}
+function badge(){const a=al.filter(x=>!x.done).length,i=iv.filter(x=>!x.sent).length;$('bn').style.display=a?'':'none';$('bn').textContent=a;$('bi').style.display=i?'':'none';$('bi').textContent=i;}
+function drawAl(){$('al').innerHTML=al.length?al.map((a,i)=>'<div class="card'+(a.done?' ok':'')+'"><div class="hd"><span>⚠️ टेबल '+a.t+' · '+'⭐'.repeat(a.s)+'</span><span class="tag'+(a.done?' g':'')+'">'+(a.done?'सुलझा ✔':'अभी बात कीजिए')+'</span></div><div class="ln">दिक़्क़त: <b>'+a.r+'</b><br>ग्राहक: '+a.n+(a.ok?' · आगे संपर्क की सहमति है':'')+'</div><div class="ft"><span>'+(a.done?'मैनेजर ने टेबल पर बात की':'ग्राहक अभी बैठा है')+'</span>'+(a.done?'':'<button class="act" data-i="'+i+'">टेबल पर जा रहा हूँ ✔</button>')+'</div></div>').join(''):'<div class="empty">अभी कोई अलर्ट नहीं</div>';
+ $('al').querySelectorAll('.act').forEach(b=>b.onclick=()=>{al[+b.dataset.i].done=true;solved++;drawAl();badge();});}
+function drawIv(){$('iv').innerHTML=iv.length?iv.map((a,i)=>'<div class="card inv"><div class="hd"><span>'+a.n+' · टेबल '+a.t+'</span><span class="tag '+(a.sent?'g':'b')+'">'+(a.sent?'न्योता भेजा ✔':'14 दिन हो गए')+'</span></div><div class="ln">पिछली बार दिक़्क़त: <b>'+a.r+'</b><br>सुधार के बाद फिर बुलाने का सही समय है।</div><div class="ft"><span>भेजने से पहले आपकी मंज़ूरी</span>'+(a.sent?'':'<button class="act" data-i="'+i+'">न्योता भेजें</button>')+'</div></div>').join(''):'<div class="empty">अभी कोई नहीं</div>';
+ $('iv').querySelectorAll('.act').forEach(b=>b.onclick=()=>{const a=iv[+b.dataset.i];a.sent=true;back++;drawIv();badge();dayl('2 हफ़्ते बाद');say('नमस्ते '+a.n+'! 🙏 काफ़ी दिन हो गए। आपको हमारी ओर से जो असुविधा हुई थी, हमने उस पर काम किया है।\nहमें बेहतर सर्विस देने का एक मौक़ा और दीजिए। आपका स्वागत है। ☕','mg');});}
+function start(){show('vC','नमूना बिज़नेस','WhatsApp · Business account');$('chat').innerHTML='';
+ say('नमस्ते! 🙏 टेबल 7 से हैं ना?\nआज का अनुभव कैसा रहा? नीचे से स्टार चुनिए।','b',btns(['⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐','⭐⭐⭐⭐⭐'],rate,'st'));}
+function rate(o){const n=o.length;if(st)return;st=n;say(o,'u');fb++;
+ if(n>=4)later(()=>say('बहुत-बहुत शुक्रिया! 🙏 आपका दिन शुभ हो।\nअगर चाहें, तो Google पर भी अपना अनुभव लिख सकते हैं:\ng.page/namuna-business','b'),700);
+ else later(()=>say('हमें सुनकर दुख हुआ। क्या दिक़्क़त रही? एक चुन दीजिए।','b',btns(['खाना देर से आया','खाना ठंडा था','स्टाफ़ का व्यवहार','साफ़-सफ़ाई'],reason)),700);}
+function reason(r){say(r,'u');cur={t:7,s:st,r:r,n:'रिया',ok:false};al.unshift(cur);drawAl();badge();
+ later(()=>say('माफ़ कीजिए, यह हमारी कमी है। हम अपनी सर्विस बेहतर करने की कोशिश करेंगे।\nमैनेजर अभी आपके पास आ रहे हैं। 🙏','b'),700);
+ later(()=>say('क्या हम कल आपसे इस बारे में संदेश पर बात कर सकते हैं?','b',btns(['हाँ, कर सकते हैं','नहीं, धन्यवाद'],o=>{say(o,'u');if(o[0]==='ह'){cur.ok=true;drawAl();later(()=>say('शुक्रिया! 🙏','b'),500);}})),1800);}
+function nextDay(){if(!cur||!cur.ok||cur.fu)return;cur.fu=true;dayl('अगला दिन');say('नमस्ते '+cur.n+'! कल आपको जो असुविधा हुई, उसके लिए हमारे मैनेजर की ओर से फिर से माफ़ी। 🙏\nअगली बार हमारी ओर से यह ग़लती नहीं होगी। आप आकर ज़रूर देखिए कि हमारी सर्विस में सुधार आया या नहीं।\nआपकी राय हमारे लिए बहुत ज़रूरी है।','mg');}
+function twoWeeks(){if(!cur||!cur.ok||cur.inv)return;cur.inv=true;iv.unshift({n:cur.n,t:cur.t,r:cur.r,sent:false});drawIv();badge();tab(2);}
+function report(){$('k1').textContent='0';$('k2').textContent='0';$('k3').textContent='0';
+ const tgt=[214+fb,9+solved,12+back],ids=['k1','k2','k3'];let s=null;const f=t=>{s=s||t;const p=Math.min(1,(t-s)/1500),e=1-Math.pow(1-p,3);ids.forEach((id,i)=>$(id).textContent=Math.round(tgt[i]*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+ const X=i=>30+i*(340/7),Y=v=>135-(v-3)*(115/1.6);let g='';[3.0,3.5,4.0,4.5].forEach(v=>g+='<line x1="30" x2="380" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eee"/><text x="2" y="'+(Y(v)+4)+'" font-size="11" fill="#999">'+v.toFixed(1)+'</text>');$('gr').innerHTML=g;
+ const pts=WEEKS.map((v,i)=>[X(i),Y(v)]),d='M'+pts.map(p=>p.join(',')).join(' L');$('ln').setAttribute('d',d);$('ar').setAttribute('d',d+' L'+X(7)+',140 L'+X(0)+',140 Z');
+ const L=$('ln').getTotalLength();$('ln').style.strokeDasharray=L;$('ln').style.strokeDashoffset=L;$('ar').style.opacity=0;$('dt').setAttribute('cx',-10);$('vl').setAttribute('x',-50);$('vl').textContent='';
+ let s2=null;const f2=t=>{s2=s2||t;const p=Math.min(1,(t-s2)/2600),e=1-Math.pow(1-p,2);$('ln').style.strokeDashoffset=L*(1-e);const pt=$('ln').getPointAtLength(L*e);$('dt').setAttribute('cx',pt.x);$('dt').setAttribute('cy',pt.y);$('ar').style.opacity=e;const v=3.4+(4.4-3.4)*e;$('vl').textContent=v.toFixed(1)+' ★';$('vl').setAttribute('x',Math.min(pt.x-20,330));$('vl').setAttribute('y',pt.y-14);if(p<1)requestAnimationFrame(f2)};requestAnimationFrame(f2);
+ $('br').innerHTML=BARS.map(b=>'<div><span>'+b[0]+'</span><span class="t"><i data-a="'+b[1]+'" data-b="'+b[2]+'" style="width:'+(b[1]*10)+'%"></i></span><b>'+b[1]+'</b></div>').join('');
+ setTimeout(()=>$('br').querySelectorAll('i').forEach(i=>{i.style.width=(i.dataset.b*10)+'%';i.parentNode.nextSibling.textContent=i.dataset.b;}),1400);}
+function reset(){st=0;cur=null;al=[];iv=[];fb=0;solved=0;back=0;drawAl();drawIv();badge();tab(1);show('vT','ग्राहक का फ़ोन','टेबल 7');$('chat').innerHTML='';}
+$('scan').onclick=start;$('d1').onclick=nextDay;$('d2').onclick=twoWeeks;$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('rs').onclick=reset;reset();
+</script><script src="../demo-bar.js"></script></body></html>

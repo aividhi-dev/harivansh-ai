@@ -1,0 +1,66 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 5 · केक ऑर्डर बॉट</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:600px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}.m{max-width:86%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}.qr button.dim{color:#999;border-color:#bbb}
+.inp{display:flex;gap:8px;padding:8px;background:#f0f0f0}.inp input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:15px}.inp button{border:0;background:#128c7e;color:#fff;border-radius:50%;width:42px;font-size:18px;cursor:pointer}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;align-self:start}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 12px;color:#6b6358;font-size:13px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:8px;padding:8px 10px;font-size:12px;color:#6b6358}.stats b{display:block;font-size:20px;color:#1c1c1c}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top}th{color:#6b6358;font-weight:500;font-size:12px}
+.tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;color:#fff;background:#2e8b57}.tag.w{background:#e8a05a}
+.empty{color:#999;text-align:center;padding:22px 0}.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.rs{background:#8a8a8a;color:#fff;border:0;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer;margin-left:8px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<h1>डेमो 5 · केक ऑर्डर बॉट (बेकरी और कैफ़े के लिए)<small>ग्राहक बनकर केक ऑर्डर कीजिए। बॉट फ़्लेवर, वज़न, केक पर लिखवाना और तारीख़ पूछता है, दाम बताता है, और बेकर के स्क्रीन पर साफ़ पर्ची पहुँचती है। <button class="rs" id="rs">फिर से शुरू</button></small></h1>
+<div class="phone"><div class="top">मीठी बेकरी<small>Business account · online</small></div><div class="chat" id="chat"></div><div class="inp"><input id="in" placeholder="संदेश लिखें…" autocomplete="off"><button id="send">➤</button></div></div>
+<div class="panel"><h2>बेकर का स्क्रीन</h2><p class="s">हर ऑर्डर यहाँ एक साफ़ पर्ची की तरह आता है। फ़ोन पर बार-बार पूछने की ज़रूरत नहीं।</p>
+<div class="stats"><div>पर्चियाँ<b id="sN">0</b></div><div>कुल रक़म (अंदाज़न)<b id="sT">₹0</b></div><div>बिना अंडे वाले<b id="sE">0</b></div></div>
+<div id="tbl"><div class="empty">अभी कोई ऑर्डर नहीं</div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> बेकरी का नाम, फ़्लेवर और दाम नमूने के हैं। असली काम में आपका असली मेन्यू और दाम डाले जाते हैं, और पर्ची बेकर के फ़ोन या स्क्रीन पर पहुँचती है। अंतिम दाम और डिज़ाइन की पुष्टि बेकर ही करता है।</div></div>
+<script>const chat=document.getElementById('chat'),inp=document.getElementById('in');
+const HD='०१२३४५६७८९';const dig=s=>s.replace(/[०-९]/g,c=>HD.indexOf(c));
+const isYes=t=>/^(हाँ|हां|हा|ha|haan|yes|y|ok|okay|सही|ठीक)/i.test(t.trim());
+const isNo=t=>/^(नहीं|नही|na|nahi|no|n|गलत)/i.test(t.trim());
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function btns(list,dimFn){const ex=document.createElement('div');ex.className='qr';list.forEach(o=>{const b=document.createElement('button');b.textContent=o;if(dimFn&&dimFn(o))b.className='dim';b.onclick=()=>handle(o);ex.appendChild(b);});return ex;}
+function phoneOk(t){const n=dig(t).replace(/[\s-]/g,'').replace(/^(\+91|0)/,'');return /^[6-9]\d{9}$/.test(n)?n:null;}
+function later(f,ms){setTimeout(f,ms||450);}
+document.getElementById('send').onclick=()=>{handle(inp.value);inp.value='';};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){handle(inp.value);inp.value='';}});
+
+const FL={'चॉकलेट':600,'बटरस्कॉच':550,'ब्लैक फ़ॉरेस्ट':700,'पाइनएप्पल':500,'रेड वेलवेट':900};
+const WT={'आधा किलो':0.5,'1 किलो':1,'2 किलो':2};
+const DT=['कल','परसों','इस रविवार','अगले हफ़्ते'];
+let st,orders;
+function reset(){orders=[];refresh();start();}
+function start(){chat.innerHTML='';st={s:'fl'};say('नमस्ते! 🎂 मीठी बेकरी में आपका स्वागत है। केक ऑर्डर करने में मैं मदद करूँगा।\nकौन सा फ़्लेवर चाहिए?\n(दाम एक किलो के हैं)','b',btns(Object.keys(FL).map(k=>k)));}
+function handle(t){t=t.trim();if(!t)return;say(t,'u');
+ if(st.s==='fl'){const k=Object.keys(FL).find(x=>t===x||t.includes(x.replace(' ','')))||Object.keys(FL).find(x=>x.includes(t)&&t.length>2);
+  if(!k){later(()=>say('कृपया नीचे के फ़्लेवर में से चुनिए।','b',btns(Object.keys(FL))));return;}
+  st.fl=k;st.s='egg';later(()=>say(k+' बढ़िया चुनाव! 😋 केक बिना अंडे वाला चाहिए?','b',btns(['हाँ, बिना अंडे वाला','नहीं, चलेगा'])));return;}
+ if(st.s==='egg'){if(isYes(t))st.egg='बिना अंडे वाला';else if(isNo(t)||/चलेगा/.test(t))st.egg='अंडे वाला चलेगा';else{later(()=>say('कृपया हाँ या नहीं चुनिए।','b',btns(['हाँ, बिना अंडे वाला','नहीं, चलेगा'])));return;}
+  st.s='wt';later(()=>say('कितना वज़न चाहिए?','b',btns(Object.keys(WT))));return;}
+ if(st.s==='wt'){if(!(t in WT)){later(()=>say('कृपया ऊपर के विकल्पों में से वज़न चुनिए। इससे बड़े केक के लिए बेकर ख़ुद बात करेगा।','b',btns(Object.keys(WT))));return;}
+  st.wt=t;st.s='msg';later(()=>say('केक पर कुछ लिखवाना है? (जैसे "Happy Birthday Riya")\nअधिकतम 30 अक्षर।','b',btns(['कुछ नहीं लिखवाना'])));return;}
+ if(st.s==='msg'){if(t==='कुछ नहीं लिखवाना')st.msg='कुछ नहीं';else if(t.length>30){later(()=>say('यह '+t.length+' अक्षर का है। केक पर जगह कम होती है, 30 अक्षर तक का छोटा वाक्य लिखिए।','b'));return;}else st.msg=t;
+  st.s='dt';later(()=>say('केक कब लेना है? (कस्टम केक के लिए कम से कम 1 दिन पहले बताना होता है)','b',btns(DT)));return;}
+ if(st.s==='dt'){if(/आज/.test(t)){later(()=>say('माफ़ कीजिए, कस्टम केक आज के आज नहीं बन पाता। कल या उसके बाद की तारीख़ चुनिए।','b',btns(DT)));return;}
+  if(!DT.includes(t)){later(()=>say('कृपया नीचे के विकल्पों में से चुनिए।','b',btns(DT)));return;}
+  st.dt=t;st.s='name';later(()=>say('आपका नाम क्या है?','b'));return;}
+ if(st.s==='name'){if(t.length<2||/\d/.test(t)){later(()=>say('कृपया अपना नाम अक्षरों में लिखिए।','b'));return;}
+  st.name=t;st.s='phone';later(()=>say('आपका मोबाइल नंबर बताइए।','b'));return;}
+ if(st.s==='phone'){const p=phoneOk(t);if(!p){later(()=>say('यह नंबर सही नहीं लग रहा। 10 अंकों का मोबाइल नंबर लिखिए (6 से 9 से शुरू)।','b'));return;}
+  st.phone=p;st.price=Math.round(FL[st.fl]*WT[st.wt]);st.s='ok';
+  later(()=>say('कृपया एक बार जाँच लीजिए:\n🎂 '+st.fl+' · '+st.wt+' · '+st.egg+'\n✍️ केक पर: '+st.msg+'\n📅 '+st.dt+' (लेने आना होगा)\n💰 अंदाज़न दाम: ₹'+st.price+'\n\nसब सही है?','b',btns(['हाँ, सही है','नहीं, बदलना है'])));return;}
+ if(st.s==='ok'){if(isYes(t)){const o={id:'K-'+(100+orders.length+1),name:st.name,phone:st.phone,fl:st.fl,wt:st.wt,egg:st.egg,msg:st.msg,dt:st.dt,price:st.price};orders.unshift(o);st.s='done';
+    later(()=>say('✅ ऑर्डर दर्ज हो गया! '+o.id+'\nबेकर डिज़ाइन और अंतिम दाम की पुष्टि करके आपको इसी नंबर पर बताएगा। 🙏','b'));refresh();}
+  else if(isNo(t)||/बदल/.test(t)){later(()=>{say('ठीक है, शुरू से करते हैं।','b');st={s:'fl'};say('कौन सा फ़्लेवर चाहिए?','b',btns(Object.keys(FL)));});}
+  else later(()=>say('कृपया "हाँ, सही है" या "नहीं, बदलना है" चुनिए।','b',btns(['हाँ, सही है','नहीं, बदलना है'])));return;}
+ later(()=>say('आपका ऑर्डर दर्ज हो चुका है। नया ऑर्डर देने के लिए ऊपर "फिर से शुरू" दबाइए।','b'));}
+function refresh(){sN.textContent=orders.length;sT.textContent='₹'+orders.reduce((a,o)=>a+o.price,0);sE.textContent=orders.filter(o=>o.egg==='बिना अंडे वाला').length;
+ tbl.innerHTML=orders.length?'<table><tr><th>पर्ची</th><th>केक</th><th>केक पर लिखना</th><th>तारीख़</th><th>ग्राहक</th><th>दाम</th></tr>'+orders.map(o=>'<tr><td>'+o.id+'</td><td>'+o.fl+'<br>'+o.wt+'<br>'+(o.egg==='बिना अंडे वाला'?'<span class="tag">बिना अंडे</span>':'अंडे वाला')+'</td><td>'+o.msg+'</td><td>'+o.dt+'</td><td>'+o.name+'<br>'+o.phone+'</td><td>₹'+o.price+'</td></tr>').join('')+'</table>':'<div class="empty">अभी कोई ऑर्डर नहीं</div>';}
+rs.onclick=reset;reset();
+</script><script src="../demo-bar.js"></script></body></html>

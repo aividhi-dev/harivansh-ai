@@ -1,0 +1,91 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डेमो 6 · घर बैठे ऑर्डर, आकर ले जाइए</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Kohinoor Devanagari",sans-serif;background:#e9e4da;color:#1c1c1c}
+.wrap{max-width:1050px;margin:0 auto;padding:18px;display:grid;grid-template-columns:370px 1fr;gap:20px}@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:20px}h1 small{display:block;font-weight:400;font-size:13px;color:#6b6358;margin-top:4px}
+.phone{background:#efeae2;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;height:600px}
+.top{background:#075e54;color:#fff;padding:12px 14px;font-weight:600}.top small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.view{display:none;flex:1;min-height:0;flex-direction:column}.view.on{display:flex}
+/* map listing */
+#vMap{background:#fff}.mapimg{height:150px;background:#dfe9d8;position:relative;overflow:hidden}.mapimg:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 30%,#fff 30% 34%,transparent 34% 70%,#fff 70% 73%,transparent 73%),linear-gradient(35deg,transparent 55%,#f5dba0 55% 58%,transparent 58%)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-90%);font-size:38px;filter:drop-shadow(0 3px 3px #0005)}
+.lst{padding:12px 14px;overflow:auto;flex:1}.lst h3{margin:0;font-size:19px}.lst .rt{color:#6b6358;font-size:13.5px;margin:3px 0 10px}.lst .rt b{color:#e8a05a}
+.acts{display:flex;gap:8px;margin-bottom:12px}.acts span{flex:1;text-align:center;border:1px solid #d6cfc0;border-radius:18px;padding:6px 0;font-size:13px;color:#4a4439}
+.wa{width:100%;border:0;background:#25d366;color:#053;font-weight:800;font-size:16px;border-radius:12px;padding:13px 10px;cursor:pointer;box-shadow:0 0 0 0 #25d36688;animation:pl 1.8s infinite}@keyframes pl{70%{box-shadow:0 0 0 10px #25d36600}}
+.wa small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.lnk{display:block;text-align:center;margin-top:12px;color:#128c7e;font-size:13.5px;background:none;border:0;cursor:pointer;text-decoration:underline;width:100%}
+/* QR */
+#vQR{align-items:center;justify-content:center;gap:14px;background:#faf6ee;text-align:center;padding:20px}
+.qrbox{width:190px;height:190px;background:#fff;border:6px solid #1c1c1c;border-radius:10px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);padding:8px;gap:2px}.qrbox i{background:#1c1c1c;border-radius:1px}.qrbox i.o{background:transparent}
+.tent{font-size:15px;color:#4a4439;line-height:1.5}.tent b{font-size:19px;color:#1c1c1c}
+.go{border:0;background:#128c7e;color:#fff;border-radius:24px;padding:11px 22px;font-size:16px;cursor:pointer;font-weight:600}
+/* menu */
+#vMenu{background:#fff}.menuhead{background:#fff7e8;padding:10px 14px;border-bottom:1px solid #eee;font-weight:700}.menuhead small{display:block;font-weight:400;color:#6b6358;font-size:12px}
+.items{flex:1;overflow:auto;padding:4px 14px}.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0ece3}.it .n{flex:1;font-size:15px}.it .n small{display:block;color:#6b6358;font-size:12.5px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #128c7e;background:#fff;color:#128c7e;font-size:18px;cursor:pointer;line-height:1}.qty button.p{background:#128c7e;color:#fff}.qty span{min-width:16px;text-align:center;font-weight:700}
+.order{padding:10px 14px;background:#f6f2e9;border-top:1px solid #e4ddcf}.order label{font-size:12.5px;color:#6b6358}.order input{width:100%;border:1px solid #d6cfc0;border-radius:8px;padding:8px 10px;font-size:15px;margin:3px 0 8px}
+.chips{display:flex;gap:6px;margin:3px 0 8px;flex-wrap:wrap}.chips button{border:1px solid #128c7e;color:#128c7e;background:#fff;border-radius:16px;padding:5px 11px;font-size:13.5px;cursor:pointer}.chips button.on{background:#128c7e;color:#fff}
+.send{width:100%;border:0;background:#25d366;color:#053;font-weight:800;font-size:16px;border-radius:24px;padding:11px;cursor:pointer}.send:disabled{background:#cfd8d3;color:#7a8a83;cursor:default}
+/* chat */
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}.m{max-width:88%;padding:8px 10px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;box-shadow:0 1px 1px #0002}.m.b{background:#fff;align-self:flex-start}.m.u{background:#d9fdd3;align-self:flex-end}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}.qr button.pay{background:#128c7e;color:#fff;border-color:#128c7e}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px #0002;align-self:start}.panel h2{margin:0 0 4px;font-size:17px}.panel p.s{margin:0 0 12px;color:#6b6358;font-size:13px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#f6f2e9;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#6b6358}.stats b{display:block;font-size:21px;color:#1c1c1c}
+.empty{color:#999;text-align:center;padding:22px 0}
+.card{border:1px solid #9bd5ac;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#eefaf1;animation:pop .5s}.card.dn{background:#f3f3f3;border-color:#ddd;opacity:.7}@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.card .hd{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.card .ln{font-size:14.5px;line-height:1.55}.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:#4a4439}
+.tag{display:inline-block;border-radius:10px;padding:1px 10px;font-size:12px;color:#fff;background:#2e8b57}.tag.g{background:#999}
+.rdy{border:0;background:#128c7e;color:#fff;border-radius:16px;padding:6px 14px;font-size:14px;cursor:pointer}.big{font-size:15px;font-weight:700;color:#075e54}
+.note{grid-column:1/-1;font-size:12.5px;color:#6b6358;background:#f6f2e9;border-radius:8px;padding:10px 12px}
+.rs{background:#8a8a8a;color:#fff;border:0;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer;margin-left:8px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<h1>डेमो 6 · घर बैठे ऑर्डर, आकर ले जाइए <button class="rs" id="rs">फिर से शुरू</button><small>ग्राहक बनकर नक़्शे वाले बटन या QR से मेन्यू खोलिए, ऑर्डर कीजिए और नमूना UPI पेमेंट दबाइए। दाईं तरफ़ मैनेजर को पेमेंट के बाद ऑर्डर मिलेगा।</small></h1>
+<div class="phone">
+ <div class="top" id="topt">ग्राहक का फ़ोन<small>नक़्शे पर बिज़नेस की जानकारी</small></div>
+ <div class="view on" id="vMap"><div class="mapimg"><div class="pin">📍</div></div><div class="lst"><h3>नमूना बिज़नेस</h3><div class="rt"><b>★ 4.6</b> · खुला है · रात 11 बजे तक · 📞 99090 27326</div><div class="acts"><span>📞 कॉल</span><span>🧭 रास्ता</span><span>🌐 वेबसाइट</span></div>
+  <button class="wa" id="wa">💬 WhatsApp पर ऑर्डर करें<small>घर बैठे ऑर्डर · आकर ले जाइए</small></button><button class="lnk" id="qrl">या दुकान पर लगा QR स्कैन करें</button></div></div>
+ <div class="view" id="vQR"><div class="qrbox" id="qrb"></div><div class="tent"><b>स्कैन करके ऑर्डर कीजिए</b><br>लाइन में लगने की ज़रूरत नहीं</div><button class="go" id="scan">📷 QR स्कैन करें</button></div>
+ <div class="view" id="vMenu"><div class="menuhead">☕ नमूना बिज़नेस · मेन्यू<small>चीज़ें चुनिए · बनने का समय साथ में लिखा है</small></div><div class="items" id="items"></div>
+  <div class="order"><label>आपका नाम</label><input id="nm" placeholder="नाम लिखिए" autocomplete="off"><label>कितनी देर में लेने आएँगे?</label><div class="chips" id="chips"></div><button class="send" id="snd" disabled>WhatsApp पर ऑर्डर भेजें</button></div></div>
+ <div class="view" id="vChat"><div class="chat" id="chat"></div></div>
+</div>
+<div class="panel"><h2>मैनेजर का स्क्रीन</h2><p class="s">ऑर्डर तभी आता है जब पेमेंट हो चुका हो, इसलिए जो आता है उसे बनाना शुरू कर दीजिए। ग्राहक ख़ुद आकर ले जाएगा।</p>
+ <div class="stats"><div>पेमेंट हुए ऑर्डर<b id="sN">0</b></div><div>कुल रक़म<b id="sT">₹0</b></div><div>ले गए<b id="sR">0</b></div></div><div id="lst"><div class="empty">अभी कोई ऑर्डर नहीं</div></div></div>
+<div class="note"><b>यह एक डेमो है।</b> नाम, चीज़ें, दाम, बनने का समय और पेमेंट बटन नमूने के हैं। असली काम में आपका मेन्यू, दाम और बनने का समय डाला जाता है, और पेमेंट आपके अपने खाते में जाता है।</div>
+</div>
+<script>
+const ITEMS=[['सैंडविच',90,15],['चाय',20,5],['कोल्ड कॉफ़ी',120,8],['ब्राउनी',80,5]];
+const TM=[10,15,30,60];const TL={10:'10 मिनट',15:'15 मिनट',30:'30 मिनट',60:'1 घंटा'};const BASE=17*60+15;
+const $=id=>document.getElementById(id);let q,time,orders=[],n=100,cur;
+const pat='111111101100001111110101010110100001101101110010101101011101011011100001111110101010111111'.split('');
+$('qrb').innerHTML=pat.slice(0,81).map(c=>'<i class="'+(c==='1'?'':'o')+'"></i>').join('');
+function clock(m){const t=BASE+m,h=Math.floor(t/60)%12||12,mm=String(t%60).padStart(2,'0');return 'शाम '+h+':'+mm+' बजे';}
+function show(v,t,s){['vMap','vQR','vMenu','vChat'].forEach(x=>$(x).classList.toggle('on',x===v));$('topt').innerHTML=t+'<small>'+s+'</small>';}
+function drawMenu(){$('items').innerHTML=ITEMS.map((it,i)=>'<div class="it"><div class="n">'+it[0]+'<small>₹'+it[1]+' · बनने में '+it[2]+' मिनट</small></div><div class="qty"><button aria-label="'+it[0]+' घटाएँ" data-i="'+i+'" data-d="-1">−</button><span id="q'+i+'">'+q[i]+'</span><button class="p" aria-label="'+it[0]+' जोड़ें" data-i="'+i+'" data-d="1">+</button></div></div>').join('');
+ $('items').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);$('q'+i).textContent=q[i];upd();});}
+function total(){return ITEMS.reduce((a,it,i)=>a+it[1]*q[i],0);}
+function cnt(){return q.reduce((a,b)=>a+b,0);}
+function earliest(){return Math.max(0,...ITEMS.map((it,i)=>q[i]?it[2]:0));}
+function upd(){const c=cnt();$('snd').disabled=!(c>0&&$('nm').value.trim().length>1&&time);$('snd').textContent=c?'WhatsApp पर ऑर्डर भेजें · ₹'+total():'WhatsApp पर ऑर्डर भेजें';}
+function drawChips(){$('chips').innerHTML=TM.map(t=>'<button data-t="'+t+'" class="'+(time===t?'on':'')+'">'+TL[t]+'</button>').join('');$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{time=+b.dataset.t;drawChips();upd();});}
+function say(t,w,ex){const d=document.createElement('div');d.className='m '+w;d.textContent=t;if(ex)d.appendChild(ex);$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function btns(list,fn,cls){const ex=document.createElement('div');ex.className='qr';list.forEach(o=>{const b=document.createElement('button');b.textContent=o;if(cls)b.className=cls;b.onclick=()=>fn(o);ex.appendChild(b);});return ex;}
+function later(f,ms){setTimeout(f,ms||600);}
+function lines(){return ITEMS.map((it,i)=>q[i]?q[i]+' × '+it[0]+' = ₹'+it[1]*q[i]:null).filter(Boolean);}
+$('wa').onclick=()=>show('vMenu','ग्राहक का फ़ोन','मेन्यू पेज खुला');
+$('qrl').onclick=()=>show('vQR','ग्राहक का फ़ोन','दुकान पर लगा QR');
+$('scan').onclick=()=>show('vMenu','ग्राहक का फ़ोन','मेन्यू पेज खुला');
+$('nm').oninput=upd;
+$('snd').onclick=()=>{cur={name:$('nm').value.trim(),min:time,ln:lines(),tot:total(),ear:earliest()};show('vChat','नमूना बिज़नेस','WhatsApp · Business account');$('chat').innerHTML='';
+ say('नमस्ते! मेरा ऑर्डर 🧾\n'+cur.ln.join('\n')+'\nकुल: ₹'+cur.tot+'\n👤 '+cur.name+'\n⏰ '+TL[cur.min]+' में लेने आऊँगा','u');
+ later(()=>{if(cur.min<cur.ear){say('इस ऑर्डर को बनने में कम से कम '+cur.ear+' मिनट लगेंगे। '+TL[cur.min]+' में तैयार करना मुमकिन नहीं है।\nसबसे जल्दी '+cur.ear+' मिनट का समय रख दूँ?','b',btns(['हाँ, '+cur.ear+' मिनट रखिए','बदलना है'],o=>{say(o,'u');if(o==='बदलना है')later(()=>show('vMenu','ग्राहक का फ़ोन','मेन्यू पेज खुला'));else{cur.min=cur.ear;later(summary,500);}}));}else summary();},900);};
+function summary(){say('आपका ऑर्डर मिल गया 🙏\n'+cur.ln.join('\n')+'\nकुल ₹'+cur.tot+' · '+clock(cur.min)+' तक तैयार\nसब सही है?','b',btns(['हाँ, सही है','बदलना है'],o=>{say(o,'u');if(o==='बदलना है')later(()=>show('vMenu','ग्राहक का फ़ोन','मेन्यू पेज खुला'));else later(askPay,500);}));}
+function askPay(){say('पेमेंट के बाद ही आपका ऑर्डर बनना शुरू होगा।\nकुल ₹'+cur.tot+' UPI से दीजिए 👇','b',btns(['💳 UPI से पेमेंट करें (नमूना)'],paid,'pay'));}
+function paid(){say('💳 UPI से ₹'+cur.tot+' दिए','u');const o={id:'T-'+(++n),name:cur.name,min:cur.min,ln:cur.ln,tot:cur.tot,dn:false};orders.unshift(o);refresh();
+ later(()=>say('✅ पेमेंट मिल गया! पर्ची '+o.id+'\nआपका ऑर्डर '+clock(o.min)+' तक तैयार मिलेगा।\nबस आकर काउंटर से ले जाइए। 🙏','b'),700);}
+function done(id){orders.find(x=>x.id===id).dn=true;refresh();}
+function refresh(){$('sN').textContent=orders.length;$('sT').textContent='₹'+orders.reduce((a,o)=>a+o.tot,0);$('sR').textContent=orders.filter(o=>o.dn).length;
+ $('lst').innerHTML=orders.length?orders.map(o=>'<div class="card'+(o.dn?' dn':'')+'"><div class="hd"><span>'+o.id+' · '+o.name+'</span><span class="tag'+(o.dn?' g':'')+'">'+(o.dn?'ले गए':'पेमेंट हो गया ✔')+'</span></div><div class="ln">'+o.ln.join('<br>')+'</div><div class="ft"><span><span class="big">⏰ '+clock(o.min)+' तक तैयार रखें</span><br>कुल ₹'+o.tot+'</span>'+(o.dn?'':'<button class="rdy" data-id="'+o.id+'">ले गए ✔</button>')+'</div></div>').join(''):'<div class="empty">अभी कोई ऑर्डर नहीं</div>';
+ $('lst').querySelectorAll('.rdy').forEach(b=>b.onclick=()=>done(b.dataset.id));}
+function reset(){q=ITEMS.map(()=>0);time=null;$('nm').value='';drawMenu();drawChips();upd();show('vMap','ग्राहक का फ़ोन','नक़्शे पर बिज़नेस की जानकारी');}
+$('rs').onclick=reset;reset();
+</script><script src="../demo-bar.js"></script></body></html>
